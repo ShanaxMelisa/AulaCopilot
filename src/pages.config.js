@@ -8,6 +8,7 @@ import Foros from './pages/Foros';
 import TutorIA from './pages/TutorIA';
 import Analytics from './pages/Analytics';
 import GruposTrabajo from './pages/GruposTrabajo';
+import EditarClase from './pages/EditarClase';
 import Layout from './Layout.jsx';
 
 
@@ -22,6 +23,7 @@ export const PAGES = {
     "TutorIA": TutorIA,
     "Analytics": Analytics,
     "GruposTrabajo": GruposTrabajo,
+    "EditarClase": EditarClase,
 }
 
 export const pagesConfig = {
