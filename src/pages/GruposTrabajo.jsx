@@ -8,22 +8,22 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { 
-  Users, 
-  Plus, 
+import {
+  Users,
+  Plus,
   Search,
   UserPlus,
   Settings,
   Trash2,
   Lock,
-  Globe
-} from "lucide-react";
+  Globe } from
+"lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  DialogTitle } from
+"@/components/ui/dialog";
 import { toast } from "sonner";
 
 export default function GruposTrabajo() {
@@ -48,12 +48,12 @@ export default function GruposTrabajo() {
 
   const { data: groups = [], isLoading } = useQuery({
     queryKey: ['workGroups'],
-    queryFn: () => base44.entities.WorkGroup.list('-created_date'),
+    queryFn: () => base44.entities.WorkGroup.list('-created_date')
   });
 
   const { data: allMembers = [] } = useQuery({
     queryKey: ['workGroupMembers'],
-    queryFn: () => base44.entities.WorkGroupMember.list(),
+    queryFn: () => base44.entities.WorkGroupMember.list()
   });
 
   const createGroupMutation = useMutation({
@@ -71,7 +71,7 @@ export default function GruposTrabajo() {
       setShowCreateForm(false);
       resetForm();
       toast.success('Grupo creado correctamente');
-    },
+    }
   });
 
   const addMemberMutation = useMutation({
@@ -81,7 +81,7 @@ export default function GruposTrabajo() {
       setShowAddMemberDialog(false);
       setNewMemberEmail("");
       toast.success('Miembro agregado al grupo');
-    },
+    }
   });
 
   const removeMemberMutation = useMutation({
@@ -89,7 +89,7 @@ export default function GruposTrabajo() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['workGroupMembers'] });
       toast.success('Miembro eliminado del grupo');
-    },
+    }
   });
 
   const deleteGroupMutation = useMutation({
@@ -97,7 +97,7 @@ export default function GruposTrabajo() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['workGroups'] });
       toast.success('Grupo eliminado');
-    },
+    }
   });
 
   const resetForm = () => {
@@ -135,17 +135,17 @@ export default function GruposTrabajo() {
   };
 
   const getGroupMembers = (groupId) => {
-    return allMembers.filter(m => m.group_id === groupId);
+    return allMembers.filter((m) => m.group_id === groupId);
   };
 
   const isUserAdmin = (groupId) => {
-    const membership = allMembers.find(m => m.group_id === groupId && m.docente_email === user?.email);
+    const membership = allMembers.find((m) => m.group_id === groupId && m.docente_email === user?.email);
     return membership?.rol === "Admin";
   };
 
-  const filteredGroups = groups.filter(group => {
+  const filteredGroups = groups.filter((group) => {
     const matchesSearch = group.nombre.toLowerCase().includes(searchTerm.toLowerCase());
-    const isMember = allMembers.some(m => m.group_id === group.id && m.docente_email === user?.email);
+    const isMember = allMembers.some((m) => m.group_id === group.id && m.docente_email === user?.email);
     const isPublic = !group.privado;
     return matchesSearch && (isMember || isPublic);
   });
@@ -163,8 +163,8 @@ export default function GruposTrabajo() {
         </div>
         <Button
           onClick={() => setShowCreateForm(true)}
-          className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
-        >
+          className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+
           <Plus className="w-5 h-5 mr-2" />
           Crear Grupo
         </Button>
@@ -179,116 +179,116 @@ export default function GruposTrabajo() {
               placeholder="Buscar grupos..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
-            />
+              className="pl-10 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200" />
+
           </div>
         </CardContent>
       </Card>
 
       {/* Groups Grid */}
-      {isLoading ? (
-        <div className="text-center py-12">
+      {isLoading ?
+      <div className="text-center py-12">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-        </div>
-      ) : filteredGroups.length === 0 ? (
-        <Card className="border-none shadow-lg dark:bg-slate-800">
+        </div> :
+      filteredGroups.length === 0 ?
+      <Card className="border-none shadow-lg dark:bg-slate-800">
           <CardContent className="p-12 text-center">
             <Users className="w-16 h-16 text-slate-300 dark:text-slate-600 mx-auto mb-4" />
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               {searchTerm ? "No se encontraron grupos" : "Aún no hay grupos de trabajo"}
             </p>
           </CardContent>
-        </Card>
-      ) : (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredGroups.map((group) => {
-            const members = getGroupMembers(group.id);
-            const isAdmin = isUserAdmin(group.id);
-            const isMember = members.some(m => m.docente_email === user?.email);
+        </Card> :
 
-            return (
-              <Card key={group.id} className="border-none shadow-lg hover:shadow-xl transition-shadow dark:bg-slate-800">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredGroups.map((group) => {
+          const members = getGroupMembers(group.id);
+          const isAdmin = isUserAdmin(group.id);
+          const isMember = members.some((m) => m.docente_email === user?.email);
+
+          return (
+            <Card key={group.id} className="border-none shadow-lg hover:shadow-xl transition-shadow dark:bg-slate-800">
                 <CardHeader className="pb-3">
                   <div className="flex items-start justify-between mb-2">
                     <Badge className={
-                      group.tipo === 'Departamento' ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400' :
-                      group.tipo === 'Proyecto' ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400' :
-                      group.tipo === 'Materia' ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' :
-                      'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
-                    }>
+                  group.tipo === 'Departamento' ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400' :
+                  group.tipo === 'Proyecto' ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400' :
+                  group.tipo === 'Materia' ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' :
+                  'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
+                  }>
                       {group.tipo}
                     </Badge>
                     <div className="flex gap-1">
-                      {group.privado ? (
-                        <Lock className="w-4 h-4 text-slate-400 dark:text-slate-500" />
-                      ) : (
-                        <Globe className="w-4 h-4 text-slate-400 dark:text-slate-500" />
-                      )}
-                      {isAdmin && (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="h-6 w-6 p-0"
-                          onClick={() => deleteGroupMutation.mutate(group.id)}
-                        >
+                      {group.privado ?
+                    <Lock className="w-4 h-4 text-slate-400 dark:text-slate-500" /> :
+
+                    <Globe className="w-4 h-4 text-slate-400 dark:text-slate-500" />
+                    }
+                      {isAdmin &&
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="h-6 w-6 p-0"
+                      onClick={() => deleteGroupMutation.mutate(group.id)}>
+
                           <Trash2 className="w-3 h-3 text-red-500" />
                         </Button>
-                      )}
+                    }
                     </div>
                   </div>
-                  <CardTitle className="text-lg dark:text-slate-100">{group.nombre}</CardTitle>
+                  <CardTitle className="text-slate-500 text-lg font-semibold tracking-tight dark:text-slate-100">{group.nombre}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  {group.descripcion && (
-                    <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
+                  {group.descripcion &&
+                <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
                       {group.descripcion}
                     </p>
-                  )}
+                }
                   
                   <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
                     <Users className="w-4 h-4" />
                     <span>{members.length} miembros</span>
                   </div>
 
-                  {isMember && (
-                    <div className="space-y-2">
+                  {isMember &&
+                <div className="space-y-2">
                       <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">Miembros:</div>
                       <div className="space-y-1 max-h-24 overflow-y-auto">
-                        {members.slice(0, 3).map(member => (
-                          <div key={member.id} className="flex items-center justify-between text-xs">
+                        {members.slice(0, 3).map((member) =>
+                    <div key={member.id} className="flex items-center justify-between text-xs">
                             <span className="text-slate-600 dark:text-slate-400">{member.docente_nombre}</span>
                             <Badge variant="outline" className="text-xs dark:border-slate-600 dark:text-slate-400">
                               {member.rol}
                             </Badge>
                           </div>
-                        ))}
-                        {members.length > 3 && (
-                          <p className="text-xs text-slate-500 dark:text-slate-500">+{members.length - 3} más</p>
-                        )}
+                    )}
+                        {members.length > 3 &&
+                    <p className="text-xs text-slate-500 dark:text-slate-500">+{members.length - 3} más</p>
+                    }
                       </div>
                     </div>
-                  )}
+                }
 
-                  {isAdmin && (
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="w-full dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-700"
-                      onClick={() => {
-                        setSelectedGroup(group);
-                        setShowAddMemberDialog(true);
-                      }}
-                    >
+                  {isAdmin &&
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-700"
+                  onClick={() => {
+                    setSelectedGroup(group);
+                    setShowAddMemberDialog(true);
+                  }}>
+
                       <UserPlus className="w-4 h-4 mr-2" />
                       Agregar Miembro
                     </Button>
-                  )}
+                }
                 </CardContent>
-              </Card>
-            );
-          })}
+              </Card>);
+
+        })}
         </div>
-      )}
+      }
 
       {/* Create Group Dialog */}
       <Dialog open={showCreateForm} onOpenChange={setShowCreateForm}>
@@ -303,8 +303,8 @@ export default function GruposTrabajo() {
                 value={formData.nombre}
                 onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
                 placeholder="Ej: Departamento de Matemáticas"
-                className="mt-1 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
-              />
+                className="mt-1 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200" />
+
             </div>
 
             <div>
@@ -313,16 +313,16 @@ export default function GruposTrabajo() {
                 value={formData.descripcion}
                 onChange={(e) => setFormData({ ...formData, descripcion: e.target.value })}
                 placeholder="Describe el propósito del grupo..."
-                className="mt-1 h-20 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
-              />
+                className="mt-1 h-20 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200" />
+
             </div>
 
             <div>
               <Label className="dark:text-slate-300">Tipo de Grupo</Label>
               <Select
                 value={formData.tipo}
-                onValueChange={(value) => setFormData({ ...formData, tipo: value })}
-              >
+                onValueChange={(value) => setFormData({ ...formData, tipo: value })}>
+
                 <SelectTrigger className="mt-1 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200">
                   <SelectValue />
                 </SelectTrigger>
@@ -341,8 +341,8 @@ export default function GruposTrabajo() {
                 id="privado"
                 checked={formData.privado}
                 onChange={(e) => setFormData({ ...formData, privado: e.target.checked })}
-                className="w-4 h-4"
-              />
+                className="w-4 h-4" />
+
               <Label htmlFor="privado" className="cursor-pointer dark:text-slate-300">
                 Grupo privado (solo visible para miembros)
               </Label>
@@ -373,8 +373,8 @@ export default function GruposTrabajo() {
                 value={newMemberEmail}
                 onChange={(e) => setNewMemberEmail(e.target.value)}
                 placeholder="docente@ejemplo.com"
-                className="mt-1 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
-              />
+                className="mt-1 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200" />
+
             </div>
 
             <div>
@@ -402,6 +402,6 @@ export default function GruposTrabajo() {
           </div>
         </DialogContent>
       </Dialog>
-    </div>
-  );
+    </div>);
+
 }
