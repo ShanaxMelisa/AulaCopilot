@@ -84,7 +84,7 @@ export default function Layout({ children, currentPageName }) {
                 <Sparkles className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h2 className="font-bold text-slate-900 text-lg">Copiloto Educativo</h2>
+                <h2 className="font-bold text-slate-900 text-lg">AulaCopilot</h2>
                 <p className="text-xs text-slate-500">Potenciado con IA</p>
               </div>
             </div>
@@ -143,7 +143,7 @@ export default function Layout({ children, currentPageName }) {
                   <p className="font-medium text-slate-900 text-sm truncate">
                     {user?.full_name || 'Docente'}
                   </p>
-                  <p className="text-xs text-slate-500 truncate">{user?.email || ''}</p>
+                  <p className="text-xs text-slate-500 truncate">Usuario: Docente</p>
                 </div>
               </div>
               <button
@@ -163,7 +163,7 @@ export default function Layout({ children, currentPageName }) {
               <SidebarTrigger className="hover:bg-slate-100 p-2 rounded-lg transition-colors">
                 <Menu className="w-5 h-5" />
               </SidebarTrigger>
-              <h1 className="text-lg font-semibold text-slate-900">Copiloto Educativo</h1>
+              <h1 className="text-lg font-semibold text-slate-900">AulaCopilot</h1>
             </div>
           </header>
 

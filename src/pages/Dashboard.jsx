@@ -47,7 +47,7 @@ export default function Dashboard() {
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
         <div>
           <h1 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-2">
-            Bienvenido al Copiloto Educativo
+            Bienvenido a AulaCopilot
           </h1>
           <p className="text-slate-600 text-lg">
             Tu asistente inteligente para la educación del siglo XXI
