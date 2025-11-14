@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { createPageUrl } from "@/utils";
@@ -16,7 +17,8 @@ import {
   Moon,
   Sun,
   UsersRound,
-  FileText
+  FileText,
+  Target // Added Target icon
 } from "lucide-react";
 import NotificationBell from "../components/NotificationBell";
 import {
@@ -66,6 +68,16 @@ const navigationItems = [
     title: "Generar Evaluación con IA",
     url: createPageUrl("GenerarEvaluacion"),
     icon: FileText,
+  },
+  {
+    title: "Retroalimentación IA", // New item
+    url: createPageUrl("RetroalimentacionIA"),
+    icon: MessageCircle,
+  },
+  {
+    title: "Actividades Diferenciadas", // New item
+    url: createPageUrl("ActividadesDiferenciadas"),
+    icon: Target,
   },
   {
     title: "Mis Clases",

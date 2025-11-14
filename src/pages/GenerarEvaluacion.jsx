@@ -17,11 +17,20 @@ export default function GenerarEvaluacion() {
     titulo: "",
     materia: "",
     nivel: "Secundaria",
-    tipo_evaluacion: "Examen",
+    tipo_evaluacion: "Mixta",
     cantidad_preguntas: "10",
     temas: "",
     dificultad: "Media",
-    incluir_respuestas: true
+    incluir_respuestas: true,
+    tipos_preguntas: {
+      multiple_choice: true,
+      verdadero_falso: true,
+      completar: true,
+      desarrollo: true,
+      relacionar: false,
+      ordenar: false,
+      caso_estudio: false
+    }
   });
   const [generatedEval, setGeneratedEval] = useState(null);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -34,6 +43,21 @@ export default function GenerarEvaluacion() {
 
     setIsGenerating(true);
     try {
+      const selectedTypes = Object.entries(formData.tipos_preguntas)
+        .filter(([_, selected]) => selected)
+        .map(([type, _]) => {
+          const labels = {
+            multiple_choice: "Opción múltiple",
+            verdadero_falso: "Verdadero/Falso",
+            completar: "Completar espacios",
+            desarrollo: "Respuesta abierta/Desarrollo",
+            relacionar: "Relacionar columnas",
+            ordenar: "Ordenar secuencias",
+            caso_estudio: "Análisis de casos"
+          };
+          return labels[type];
+        });
+
       const prompt = `Eres un experto pedagogo y evaluador educativo. Genera una evaluación completa con las siguientes especificaciones:
 
 Título: ${formData.titulo}
@@ -43,17 +67,21 @@ Tipo: ${formData.tipo_evaluacion}
 Cantidad de preguntas: ${formData.cantidad_preguntas}
 Temas a evaluar: ${formData.temas}
 Dificultad: ${formData.dificultad}
-${formData.incluir_respuestas ? 'Incluye las respuestas correctas al final con explicaciones breves.' : 'Solo las preguntas, sin respuestas.'}
+Tipos de preguntas a incluir: ${selectedTypes.join(", ")}
+${formData.incluir_respuestas ? 'Incluye las respuestas correctas al final con explicaciones pedagógicas.' : 'Solo las preguntas, sin respuestas.'}
 
 La evaluación debe:
-1. Evaluar diferentes niveles cognitivos (conocimiento, comprensión, aplicación, análisis)
-2. Incluir variedad de tipos de preguntas (opción múltiple, verdadero/falso, desarrollo, etc.)
+1. Incluir variedad de tipos según lo especificado (distribuir equitativamente)
+2. Evaluar diferentes niveles cognitivos (conocimiento, comprensión, aplicación, análisis, síntesis, evaluación)
 3. Estar alineada con el nivel educativo especificado
 4. Ser clara, precisa y sin ambigüedades
-5. Incluir criterios de evaluación y puntaje sugerido
-${formData.incluir_respuestas ? '6. Al final, incluir solucionario con explicaciones pedagógicas' : ''}
+5. Incluir criterios de evaluación y puntaje sugerido para cada pregunta
+6. Para preguntas de opción múltiple: 4 opciones con solo una correcta
+7. Para relacionar columnas: incluir al menos 5 elementos por columna
+8. Para casos de estudio: incluir contexto rico y preguntas de análisis profundo
+${formData.incluir_respuestas ? '9. Al final, incluir solucionario detallado con explicaciones y rúbricas de evaluación' : ''}
 
-Genera una evaluación profesional y lista para usar.`;
+Genera una evaluación profesional, diversa y lista para usar.`;
 
       const result = await base44.integrations.Core.InvokeLLM({
         prompt,
@@ -98,12 +126,11 @@ Genera una evaluación profesional y lista para usar.`;
           Generar Evaluación con IA
         </h1>
         <p className="text-slate-600 dark:text-slate-400 text-lg">
-          Crea exámenes, cuestionarios y evaluaciones personalizadas en minutos
+          Crea evaluaciones diversas y personalizadas con múltiples tipos de preguntas
         </p>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">
-        {/* Input Form */}
         <Card className="border-none shadow-lg dark:bg-slate-800 dark:shadow-slate-900/50">
           <CardHeader className="bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-t-lg">
             <CardTitle className="flex items-center gap-2">
@@ -153,39 +180,6 @@ Genera una evaluación profesional y lista para usar.`;
               </div>
 
               <div>
-                <Label htmlFor="tipo" className="dark:text-slate-300">Tipo</Label>
-                <Select
-                  value={formData.tipo_evaluacion}
-                  onValueChange={(value) => setFormData({ ...formData, tipo_evaluacion: value })}
-                >
-                  <SelectTrigger className="mt-1 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent className="dark:bg-slate-800 dark:border-slate-700">
-                    <SelectItem value="Examen">Examen</SelectItem>
-                    <SelectItem value="Quiz">Quiz</SelectItem>
-                    <SelectItem value="Evaluación Diagnóstica">Evaluación Diagnóstica</SelectItem>
-                    <SelectItem value="Trabajo Práctico">Trabajo Práctico</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <Label htmlFor="cantidad" className="dark:text-slate-300">Cantidad de Preguntas</Label>
-                <Input
-                  id="cantidad"
-                  type="number"
-                  min="1"
-                  max="50"
-                  value={formData.cantidad_preguntas}
-                  onChange={(e) => setFormData({ ...formData, cantidad_preguntas: e.target.value })}
-                  className="mt-1 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
-                />
-              </div>
-
-              <div>
                 <Label htmlFor="dificultad" className="dark:text-slate-300">Dificultad</Label>
                 <Select
                   value={formData.dificultad}
@@ -204,6 +198,19 @@ Genera una evaluación profesional y lista para usar.`;
             </div>
 
             <div>
+              <Label htmlFor="cantidad" className="dark:text-slate-300">Cantidad de Preguntas</Label>
+              <Input
+                id="cantidad"
+                type="number"
+                min="1"
+                max="50"
+                value={formData.cantidad_preguntas}
+                onChange={(e) => setFormData({ ...formData, cantidad_preguntas: e.target.value })}
+                className="mt-1 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
+              />
+            </div>
+
+            <div>
               <Label htmlFor="temas" className="dark:text-slate-300">Temas a Evaluar *</Label>
               <Textarea
                 id="temas"
@@ -212,6 +219,82 @@ Genera una evaluación profesional y lista para usar.`;
                 onChange={(e) => setFormData({ ...formData, temas: e.target.value })}
                 className="mt-1 h-24 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
               />
+            </div>
+
+            <div>
+              <Label className="dark:text-slate-300 mb-3 block">Tipos de Preguntas</Label>
+              <div className="space-y-2 bg-slate-50 dark:bg-slate-700/50 p-4 rounded-lg">
+                <div className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    id="multiple_choice"
+                    checked={formData.tipos_preguntas.multiple_choice}
+                    onChange={(e) => setFormData({ ...formData, tipos_preguntas: { ...formData.tipos_preguntas, multiple_choice: e.target.checked }})}
+                    className="w-4 h-4"
+                  />
+                  <Label htmlFor="multiple_choice" className="dark:text-slate-300 cursor-pointer">Opción múltiple</Label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    id="verdadero_falso"
+                    checked={formData.tipos_preguntas.verdadero_falso}
+                    onChange={(e) => setFormData({ ...formData, tipos_preguntas: { ...formData.tipos_preguntas, verdadero_falso: e.target.checked }})}
+                    className="w-4 h-4"
+                  />
+                  <Label htmlFor="verdadero_falso" className="dark:text-slate-300 cursor-pointer">Verdadero/Falso</Label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    id="completar"
+                    checked={formData.tipos_preguntas.completar}
+                    onChange={(e) => setFormData({ ...formData, tipos_preguntas: { ...formData.tipos_preguntas, completar: e.target.checked }})}
+                    className="w-4 h-4"
+                  />
+                  <Label htmlFor="completar" className="dark:text-slate-300 cursor-pointer">Completar espacios</Label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    id="desarrollo"
+                    checked={formData.tipos_preguntas.desarrollo}
+                    onChange={(e) => setFormData({ ...formData, tipos_preguntas: { ...formData.tipos_preguntas, desarrollo: e.target.checked }})}
+                    className="w-4 h-4"
+                  />
+                  <Label htmlFor="desarrollo" className="dark:text-slate-300 cursor-pointer">Respuesta abierta/Desarrollo</Label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    id="relacionar"
+                    checked={formData.tipos_preguntas.relacionar}
+                    onChange={(e) => setFormData({ ...formData, tipos_preguntas: { ...formData.tipos_preguntas, relacionar: e.target.checked }})}
+                    className="w-4 h-4"
+                  />
+                  <Label htmlFor="relacionar" className="dark:text-slate-300 cursor-pointer">Relacionar columnas</Label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    id="ordenar"
+                    checked={formData.tipos_preguntas.ordenar}
+                    onChange={(e) => setFormData({ ...formData, tipos_preguntas: { ...formData.tipos_preguntas, ordenar: e.target.checked }})}
+                    className="w-4 h-4"
+                  />
+                  <Label htmlFor="ordenar" className="dark:text-slate-300 cursor-pointer">Ordenar secuencias</Label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    id="caso_estudio"
+                    checked={formData.tipos_preguntas.caso_estudio}
+                    onChange={(e) => setFormData({ ...formData, tipos_preguntas: { ...formData.tipos_preguntas, caso_estudio: e.target.checked }})}
+                    className="w-4 h-4"
+                  />
+                  <Label htmlFor="caso_estudio" className="dark:text-slate-300 cursor-pointer">Análisis de casos</Label>
+                </div>
+              </div>
             </div>
 
             <div className="flex items-center gap-2">
@@ -247,7 +330,6 @@ Genera una evaluación profesional y lista para usar.`;
           </CardContent>
         </Card>
 
-        {/* Generated Evaluation */}
         <Card className="border-none shadow-lg dark:bg-slate-800 dark:shadow-slate-900/50">
           <CardHeader className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-t-lg">
             <CardTitle>Evaluación Generada</CardTitle>

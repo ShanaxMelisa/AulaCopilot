@@ -12,6 +12,8 @@ import EditarClase from './pages/EditarClase';
 import Notificaciones from './pages/Notificaciones';
 import RutasAprendizaje from './pages/RutasAprendizaje';
 import GenerarEvaluacion from './pages/GenerarEvaluacion';
+import RetroalimentacionIA from './pages/RetroalimentacionIA';
+import ActividadesDiferenciadas from './pages/ActividadesDiferenciadas';
 import Layout from './Layout.jsx';
 
 
@@ -30,6 +32,8 @@ export const PAGES = {
     "Notificaciones": Notificaciones,
     "RutasAprendizaje": RutasAprendizaje,
     "GenerarEvaluacion": GenerarEvaluacion,
+    "RetroalimentacionIA": RetroalimentacionIA,
+    "ActividadesDiferenciadas": ActividadesDiferenciadas,
 }
 
 export const pagesConfig = {
