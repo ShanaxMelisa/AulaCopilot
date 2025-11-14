@@ -8,9 +8,9 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { 
-  MessageCircle, 
-  Plus, 
+import {
+  MessageCircle,
+  Plus,
   Search,
   Send,
   User,
@@ -21,14 +21,14 @@ import {
   Brain,
   Sparkles,
   FileText,
-  Loader2
-} from "lucide-react";
+  Loader2 } from
+"lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  DialogTitle } from
+"@/components/ui/dialog";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
@@ -66,7 +66,7 @@ export default function Foros() {
 
   const { data: topics = [], isLoading: topicsLoading } = useQuery({
     queryKey: ['forumTopics'],
-    queryFn: () => base44.entities.ForumTopic.list('-created_date'),
+    queryFn: () => base44.entities.ForumTopic.list('-created_date')
   });
 
   const { data: posts = [] } = useQuery({
@@ -87,7 +87,7 @@ export default function Foros() {
       setShowNewTopicForm(false);
       resetForm();
       toast.success('Tema creado correctamente');
-    },
+    }
   });
 
   const createPostMutation = useMutation({
@@ -107,21 +107,21 @@ export default function Foros() {
       }
       setNewReply("");
       toast.success('Respuesta publicada');
-    },
+    }
   });
 
   const updateTopicMutation = useMutation({
     mutationFn: ({ id, data }) => base44.entities.ForumTopic.update(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['forumTopics'] });
-    },
+    }
   });
 
   const updatePostMutation = useMutation({
     mutationFn: ({ id, data }) => base44.entities.ForumPost.update(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['forumPosts'] });
-    },
+    }
   });
 
   const resetForm = () => {
@@ -155,7 +155,7 @@ export default function Foros() {
 
   const markAsResolved = async (postId) => {
     if (!selectedTopic) return;
-    
+
     await updateTopicMutation.mutateAsync({
       id: selectedTopic.id,
       data: {
@@ -167,7 +167,7 @@ export default function Foros() {
 
     await updatePostMutation.mutateAsync({
       id: postId,
-      data: posts.find(p => p.id === postId)
+      data: posts.find((p) => p.id === postId)
     });
 
     setSelectedTopic({ ...selectedTopic, resuelto: true, post_resolucion_id: postId });
@@ -230,7 +230,7 @@ Genera un resumen claro y útil en español, máximo 200 palabras.`
 
     setIsGeneratingSuggestion(true);
     try {
-      const context = `Tema: ${selectedTopic.titulo}\nDescripción: ${selectedTopic.descripcion}\nCategoría: ${selectedTopic.categoria}\n${selectedTopic.materia ? `Materia: ${selectedTopic.materia}` : ''}\n\nRespuestas previas:\n${posts.map(p => `- ${p.contenido}`).join('\n')}`;
+      const context = `Tema: ${selectedTopic.titulo}\nDescripción: ${selectedTopic.descripcion}\nCategoría: ${selectedTopic.categoria}\n${selectedTopic.materia ? `Materia: ${selectedTopic.materia}` : ''}\n\nRespuestas previas:\n${posts.map((p) => `- ${p.contenido}`).join('\n')}`;
 
       const result = await base44.integrations.Core.InvokeLLM({
         prompt: `Eres un asistente pedagógico experto. Basándote en esta discusión del foro educativo, proporciona una respuesta útil y fundamentada que ayude a resolver la pregunta o ampliar la discusión:
@@ -256,9 +256,9 @@ Genera una respuesta profesional, práctica y educativa en español. Incluye eje
     setIsGeneratingSuggestion(false);
   };
 
-  const filteredTopics = topics.filter(topic => {
+  const filteredTopics = topics.filter((topic) => {
     const matchesSearch = topic.titulo.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         topic.descripcion?.toLowerCase().includes(searchTerm.toLowerCase());
+    topic.descripcion?.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategoria = filterCategoria === "Todas" || topic.categoria === filterCategoria;
     return matchesSearch && matchesCategoria;
   });
@@ -269,8 +269,8 @@ Genera una respuesta profesional, práctica y educativa en español. Incluye eje
         <Button
           variant="ghost"
           onClick={() => setSelectedTopic(null)}
-          className="mb-6 dark:text-slate-300"
-        >
+          className="mb-6 dark:text-slate-300">
+
           <ArrowLeft className="w-4 h-4 mr-2" />
           Volver a los foros
         </Button>
@@ -281,23 +281,23 @@ Genera una respuesta profesional, práctica y educativa en español. Incluye eje
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-3">
                   <CardTitle className="text-2xl dark:text-slate-100">{selectedTopic.titulo}</CardTitle>
-                  {selectedTopic.resuelto && (
-                    <Badge className="bg-green-600 text-white">
+                  {selectedTopic.resuelto &&
+                  <Badge className="bg-green-600 text-white">
                       <CheckCircle className="w-3 h-3 mr-1" />
                       Resuelto
                     </Badge>
-                  )}
+                  }
                 </div>
                 <div className="flex items-center gap-3 flex-wrap">
                   <Badge className={categoryColors[selectedTopic.categoria]}>
                     {selectedTopic.categoria}
                   </Badge>
-                  {selectedTopic.nivel !== "Todos" && (
-                    <Badge variant="outline" className="dark:border-slate-600 dark:text-slate-400">{selectedTopic.nivel}</Badge>
-                  )}
-                  {selectedTopic.materia && (
-                    <Badge variant="outline" className="dark:border-slate-600 dark:text-slate-400">{selectedTopic.materia}</Badge>
-                  )}
+                  {selectedTopic.nivel !== "Todos" &&
+                  <Badge variant="outline" className="dark:border-slate-600 dark:text-slate-400">{selectedTopic.nivel}</Badge>
+                  }
+                  {selectedTopic.materia &&
+                  <Badge variant="outline" className="dark:border-slate-600 dark:text-slate-400">{selectedTopic.materia}</Badge>
+                  }
                 </div>
                 <div className="flex items-center gap-2 mt-3 text-sm text-slate-600 dark:text-slate-400">
                   <User className="w-4 h-4" />
@@ -313,13 +313,13 @@ Genera una respuesta profesional, práctica y educativa en español. Incluye eje
                   variant="outline"
                   onClick={generateSummary}
                   disabled={isGeneratingSummary || posts.length < 3}
-                  className="dark:border-slate-600 dark:text-slate-300"
-                >
-                  {isGeneratingSummary ? (
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  ) : (
-                    <FileText className="w-4 h-4 mr-2" />
-                  )}
+                  className="dark:border-slate-600 dark:text-slate-300">
+
+                  {isGeneratingSummary ?
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" /> :
+
+                  <FileText className="w-4 h-4 mr-2" />
+                  }
                   Resumir IA
                 </Button>
                 <Button
@@ -327,13 +327,13 @@ Genera una respuesta profesional, práctica y educativa en español. Incluye eje
                   variant="outline"
                   onClick={generateAISuggestion}
                   disabled={isGeneratingSuggestion}
-                  className="dark:border-slate-600 dark:text-slate-300"
-                >
-                  {isGeneratingSuggestion ? (
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  ) : (
-                    <Brain className="w-4 h-4 mr-2" />
-                  )}
+                  className="dark:border-slate-600 dark:text-slate-300">
+
+                  {isGeneratingSuggestion ?
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" /> :
+
+                  <Brain className="w-4 h-4 mr-2" />
+                  }
                   Sugerir IA
                 </Button>
               </div>
@@ -342,8 +342,8 @@ Genera una respuesta profesional, práctica y educativa en español. Incluye eje
           <CardContent>
             <p className="text-slate-700 dark:text-slate-300 whitespace-pre-wrap">{selectedTopic.descripcion}</p>
             
-            {selectedTopic.resumen_ia && (
-              <div className="mt-6 p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg border border-purple-200 dark:border-purple-900/50">
+            {selectedTopic.resumen_ia &&
+            <div className="mt-6 p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg border border-purple-200 dark:border-purple-900/50">
                 <div className="flex items-center gap-2 mb-2">
                   <Sparkles className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                   <h3 className="font-semibold text-purple-900 dark:text-purple-300">Resumen de la Discusión (IA)</h3>
@@ -352,62 +352,62 @@ Genera una respuesta profesional, práctica y educativa en español. Incluye eje
                   {selectedTopic.resumen_ia}
                 </p>
               </div>
-            )}
+            }
           </CardContent>
         </Card>
 
         {/* Posts */}
         <div className="space-y-4 mb-6">
-          {posts.length === 0 ? (
-            <Card className="border-none shadow-lg dark:bg-slate-800">
+          {posts.length === 0 ?
+          <Card className="border-none shadow-lg dark:bg-slate-800">
               <CardContent className="p-12 text-center">
                 <MessageCircle className="w-16 h-16 text-slate-300 dark:text-slate-600 mx-auto mb-4" />
                 <p className="text-slate-500 dark:text-slate-400">
                   Sé el primero en responder a este tema
                 </p>
               </CardContent>
-            </Card>
-          ) : (
-            posts.map((post) => {
-              const isSolution = post.id === selectedTopic.post_resolucion_id;
-              const isAuthor = selectedTopic.created_by === user?.email;
-              
-              return (
-                <Card 
-                  key={post.id} 
-                  className={`border-none shadow-md dark:bg-slate-800 ${isSolution ? 'ring-2 ring-green-500 dark:ring-green-600' : ''}`}
-                >
+            </Card> :
+
+          posts.map((post) => {
+            const isSolution = post.id === selectedTopic.post_resolucion_id;
+            const isAuthor = selectedTopic.created_by === user?.email;
+
+            return (
+              <Card
+                key={post.id}
+                className={`border-none shadow-md dark:bg-slate-800 ${isSolution ? 'ring-2 ring-green-500 dark:ring-green-600' : ''}`}>
+
                   <CardHeader className="pb-3">
                     <div className="flex items-start justify-between">
                       <div className="flex items-center gap-2">
                         <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                          post.sugerencia_ia 
-                            ? 'bg-gradient-to-br from-purple-500 to-pink-500' 
-                            : 'bg-gradient-to-br from-blue-500 to-purple-500'
-                        }`}>
-                          {post.sugerencia_ia ? (
-                            <Brain className="w-4 h-4 text-white" />
-                          ) : (
-                            <span className="text-white font-semibold text-xs">
+                      post.sugerencia_ia ?
+                      'bg-gradient-to-br from-purple-500 to-pink-500' :
+                      'bg-gradient-to-br from-blue-500 to-purple-500'}`
+                      }>
+                          {post.sugerencia_ia ?
+                        <Brain className="w-4 h-4 text-white" /> :
+
+                        <span className="text-white font-semibold text-xs">
                               {post.autor_nombre?.charAt(0) || 'U'}
                             </span>
-                          )}
+                        }
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
                             <p className="font-semibold text-slate-900 dark:text-slate-100">{post.autor_nombre}</p>
-                            {isSolution && (
-                              <Badge className="bg-green-600 text-white text-xs">
+                            {isSolution &&
+                          <Badge className="bg-green-600 text-white text-xs">
                                 <CheckCircle className="w-3 h-3 mr-1" />
                                 Solución
                               </Badge>
-                            )}
-                            {post.sugerencia_ia && (
-                              <Badge className="bg-purple-600 text-white text-xs">
+                          }
+                            {post.sugerencia_ia &&
+                          <Badge className="bg-purple-600 text-white text-xs">
                                 <Sparkles className="w-3 h-3 mr-1" />
                                 Sugerencia IA
                               </Badge>
-                            )}
+                          }
                           </div>
                           <p className="text-xs text-slate-500 dark:text-slate-400">
                             {format(new Date(post.created_date), "d 'de' MMMM 'a las' HH:mm", { locale: es })}
@@ -416,63 +416,63 @@ Genera una respuesta profesional, práctica y educativa en español. Incluye eje
                       </div>
                       <div className="flex items-center gap-2">
                         <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => likePost(post)}
-                          className="dark:text-slate-300"
-                        >
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => likePost(post)}
+                        className="dark:text-slate-300">
+
                           <ThumbsUp className="w-4 h-4 mr-1" />
                           {post.likes || 0}
                         </Button>
-                        {isAuthor && !selectedTopic.resuelto && !isSolution && (
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            onClick={() => markAsResolved(post.id)}
-                            className="dark:border-slate-600 dark:text-slate-300"
-                          >
+                        {isAuthor && !selectedTopic.resuelto && !isSolution &&
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => markAsResolved(post.id)}
+                        className="dark:border-slate-600 dark:text-slate-300">
+
                             <CheckCircle className="w-4 h-4 mr-1" />
                             Marcar solución
                           </Button>
-                        )}
+                      }
                       </div>
                     </div>
                   </CardHeader>
                   <CardContent>
                     <p className="text-slate-700 dark:text-slate-300 whitespace-pre-wrap">{post.contenido}</p>
                   </CardContent>
-                </Card>
-              );
-            })
-          )}
+                </Card>);
+
+          })
+          }
         </div>
 
         {/* Reply Form */}
-        {!selectedTopic.cerrado && (
-          <Card className="border-none shadow-lg dark:bg-slate-800">
+        {!selectedTopic.cerrado &&
+        <Card className="border-none shadow-lg dark:bg-slate-800">
             <CardHeader>
               <CardTitle className="text-lg dark:text-slate-100">Responder</CardTitle>
             </CardHeader>
             <CardContent>
               <Textarea
-                value={newReply}
-                onChange={(e) => setNewReply(e.target.value)}
-                placeholder="Escribe tu respuesta..."
-                className="h-32 mb-4 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
-              />
+              value={newReply}
+              onChange={(e) => setNewReply(e.target.value)}
+              placeholder="Escribe tu respuesta..."
+              className="h-32 mb-4 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200" />
+
               <Button
-                onClick={handleCreatePost}
-                disabled={createPostMutation.isPending}
-                className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
-              >
+              onClick={handleCreatePost}
+              disabled={createPostMutation.isPending}
+              className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+
                 <Send className="w-4 h-4 mr-2" />
                 Publicar Respuesta
               </Button>
             </CardContent>
           </Card>
-        )}
-      </div>
-    );
+        }
+      </div>);
+
   }
 
   return (
@@ -488,8 +488,8 @@ Genera una respuesta profesional, práctica y educativa en español. Incluye eje
         </div>
         <Button
           onClick={() => setShowNewTopicForm(true)}
-          className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
-        >
+          className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+
           <Plus className="w-5 h-5 mr-2" />
           Nuevo Tema
         </Button>
@@ -505,8 +505,8 @@ Genera una respuesta profesional, práctica y educativa en español. Incluye eje
                 placeholder="Buscar temas..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
-              />
+                className="pl-10 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200" />
+
             </div>
             <Select value={filterCategoria} onValueChange={setFilterCategoria}>
               <SelectTrigger className="dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200">
@@ -527,40 +527,40 @@ Genera una respuesta profesional, práctica y educativa en español. Incluye eje
       </Card>
 
       {/* Topics List */}
-      {topicsLoading ? (
-        <div className="text-center py-12">
+      {topicsLoading ?
+      <div className="text-center py-12">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-        </div>
-      ) : filteredTopics.length === 0 ? (
-        <Card className="border-none shadow-lg dark:bg-slate-800">
+        </div> :
+      filteredTopics.length === 0 ?
+      <Card className="border-none shadow-lg dark:bg-slate-800">
           <CardContent className="p-12 text-center">
             <MessageCircle className="w-16 h-16 text-slate-300 dark:text-slate-600 mx-auto mb-4" />
             <p className="text-slate-500 dark:text-slate-400 text-lg">
-              {searchTerm || filterCategoria !== "Todas"
-                ? "No se encontraron temas con esos filtros"
-                : "Aún no hay temas de discusión"}
+              {searchTerm || filterCategoria !== "Todas" ?
+            "No se encontraron temas con esos filtros" :
+            "Aún no hay temas de discusión"}
             </p>
           </CardContent>
-        </Card>
-      ) : (
-        <div className="space-y-4">
-          {filteredTopics.map((topic) => (
-            <Card 
-              key={topic.id} 
-              className="border-none shadow-lg hover:shadow-xl transition-shadow cursor-pointer dark:bg-slate-800"
-              onClick={() => setSelectedTopic(topic)}
-            >
+        </Card> :
+
+      <div className="space-y-4">
+          {filteredTopics.map((topic) =>
+        <Card
+          key={topic.id}
+          className="border-none shadow-lg hover:shadow-xl transition-shadow cursor-pointer dark:bg-slate-800"
+          onClick={() => setSelectedTopic(topic)}>
+
               <CardHeader>
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-2">
-                      <CardTitle className="text-xl dark:text-slate-100">{topic.titulo}</CardTitle>
-                      {topic.resuelto && (
-                        <Badge className="bg-green-600 text-white">
+                      <CardTitle className="text-slate-600 text-xl font-semibold tracking-tight dark:text-slate-100">{topic.titulo}</CardTitle>
+                      {topic.resuelto &&
+                  <Badge className="bg-green-600 text-white">
                           <CheckCircle className="w-3 h-3 mr-1" />
                           Resuelto
                         </Badge>
-                      )}
+                  }
                     </div>
                     <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 mb-3">
                       {topic.descripcion}
@@ -569,12 +569,12 @@ Genera una respuesta profesional, práctica y educativa en español. Incluye eje
                       <Badge className={categoryColors[topic.categoria]}>
                         {topic.categoria}
                       </Badge>
-                      {topic.nivel !== "Todos" && (
-                        <Badge variant="outline" className="dark:border-slate-600 dark:text-slate-400">{topic.nivel}</Badge>
-                      )}
-                      {topic.materia && (
-                        <Badge variant="outline" className="dark:border-slate-600 dark:text-slate-400">{topic.materia}</Badge>
-                      )}
+                      {topic.nivel !== "Todos" &&
+                  <Badge variant="outline" className="dark:border-slate-600 dark:text-slate-400">{topic.nivel}</Badge>
+                  }
+                      {topic.materia &&
+                  <Badge variant="outline" className="dark:border-slate-600 dark:text-slate-400">{topic.materia}</Badge>
+                  }
                     </div>
                   </div>
                   <div className="text-right ml-4">
@@ -595,9 +595,9 @@ Genera una respuesta profesional, práctica y educativa en español. Incluye eje
                 </div>
               </CardContent>
             </Card>
-          ))}
+        )}
         </div>
-      )}
+      }
 
       {/* New Topic Dialog */}
       <Dialog open={showNewTopicForm} onOpenChange={setShowNewTopicForm}>
@@ -612,8 +612,8 @@ Genera una respuesta profesional, práctica y educativa en español. Incluye eje
                 value={formData.titulo}
                 onChange={(e) => setFormData({ ...formData, titulo: e.target.value })}
                 placeholder="¿Sobre qué quieres discutir?"
-                className="mt-1 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
-              />
+                className="mt-1 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200" />
+
             </div>
 
             <div>
@@ -622,8 +622,8 @@ Genera una respuesta profesional, práctica y educativa en español. Incluye eje
                 value={formData.descripcion}
                 onChange={(e) => setFormData({ ...formData, descripcion: e.target.value })}
                 placeholder="Describe tu tema con más detalle..."
-                className="mt-1 h-32 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
-              />
+                className="mt-1 h-32 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200" />
+
             </div>
 
             <div className="grid grid-cols-2 gap-4">
@@ -631,8 +631,8 @@ Genera una respuesta profesional, práctica y educativa en español. Incluye eje
                 <Label className="dark:text-slate-300">Categoría</Label>
                 <Select
                   value={formData.categoria}
-                  onValueChange={(value) => setFormData({ ...formData, categoria: value })}
-                >
+                  onValueChange={(value) => setFormData({ ...formData, categoria: value })}>
+
                   <SelectTrigger className="mt-1 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200">
                     <SelectValue />
                   </SelectTrigger>
@@ -651,8 +651,8 @@ Genera una respuesta profesional, práctica y educativa en español. Incluye eje
                 <Label className="dark:text-slate-300">Nivel (opcional)</Label>
                 <Select
                   value={formData.nivel}
-                  onValueChange={(value) => setFormData({ ...formData, nivel: value })}
-                >
+                  onValueChange={(value) => setFormData({ ...formData, nivel: value })}>
+
                   <SelectTrigger className="mt-1 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200">
                     <SelectValue />
                   </SelectTrigger>
@@ -672,8 +672,8 @@ Genera una respuesta profesional, práctica y educativa en español. Incluye eje
                 value={formData.materia}
                 onChange={(e) => setFormData({ ...formData, materia: e.target.value })}
                 placeholder="Materia relacionada"
-                className="mt-1 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
-              />
+                className="mt-1 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200" />
+
             </div>
 
             <div className="flex justify-end gap-3 pt-4">
@@ -687,6 +687,6 @@ Genera una respuesta profesional, práctica y educativa en español. Incluye eje
           </div>
         </DialogContent>
       </Dialog>
-    </div>
-  );
+    </div>);
+
 }
