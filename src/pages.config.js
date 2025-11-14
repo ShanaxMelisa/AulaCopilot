@@ -5,6 +5,7 @@ import Estudiantes from './pages/Estudiantes';
 import Recursos from './pages/Recursos';
 import FormacionDocente from './pages/FormacionDocente';
 import Foros from './pages/Foros';
+import TutorIA from './pages/TutorIA';
 import Layout from './Layout.jsx';
 
 
@@ -16,6 +17,7 @@ export const PAGES = {
     "Recursos": Recursos,
     "FormacionDocente": FormacionDocente,
     "Foros": Foros,
+    "TutorIA": TutorIA,
 }
 
 export const pagesConfig = {

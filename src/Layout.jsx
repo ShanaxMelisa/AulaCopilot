@@ -9,6 +9,7 @@ import {
   GraduationCap, 
   FolderOpen,
   MessageCircle,
+  Bot,
   LogOut,
   Menu
 } from "lucide-react";
@@ -33,6 +34,11 @@ const navigationItems = [
     title: "Panel de Control",
     url: createPageUrl("Dashboard"),
     icon: LayoutDashboard,
+  },
+  {
+    title: "Tutor IA",
+    url: createPageUrl("TutorIA"),
+    icon: Bot,
   },
   {
     title: "Generar Clase con IA",
@@ -121,10 +127,10 @@ export default function Layout({ children, currentPageName }) {
 
             <SidebarGroup className="mt-4">
               <SidebarGroupContent>
-                <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl p-4 mx-3 border border-blue-100">
-                  <h3 className="font-semibold text-sm text-slate-900 mb-2">🤝 Colaboración</h3>
+                <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-4 mx-3 border border-purple-100">
+                  <h3 className="font-semibold text-sm text-slate-900 mb-2">🤖 Tutor IA</h3>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    Comparte recursos y clases con otros docentes en la comunidad
+                    Asistencia personalizada 24/7 para estudiantes
                   </p>
                 </div>
               </SidebarGroupContent>
