@@ -14,8 +14,8 @@ import {
   Dialog,
   DialogContent,
   DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  DialogTitle } from
+"@/components/ui/dialog";
 import { toast } from "sonner";
 
 export default function Estudiantes() {
@@ -36,7 +36,7 @@ export default function Estudiantes() {
 
   const { data: students = [], isLoading } = useQuery({
     queryKey: ['students'],
-    queryFn: () => base44.entities.Student.list('-created_date'),
+    queryFn: () => base44.entities.Student.list('-created_date')
   });
 
   const createMutation = useMutation({
@@ -46,7 +46,7 @@ export default function Estudiantes() {
       setShowForm(false);
       resetForm();
       toast.success('Estudiante agregado correctamente');
-    },
+    }
   });
 
   const updateMutation = useMutation({
@@ -57,7 +57,7 @@ export default function Estudiantes() {
       setEditingStudent(null);
       resetForm();
       toast.success('Estudiante actualizado correctamente');
-    },
+    }
   });
 
   const deleteMutation = useMutation({
@@ -65,7 +65,7 @@ export default function Estudiantes() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['students'] });
       toast.success('Estudiante eliminado correctamente');
-    },
+    }
   });
 
   const resetForm = () => {
@@ -100,9 +100,9 @@ export default function Estudiantes() {
     }
   };
 
-  const filteredStudents = students.filter(student =>
-    student.nombre_completo.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    student.materia?.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredStudents = students.filter((student) =>
+  student.nombre_completo.toLowerCase().includes(searchTerm.toLowerCase()) ||
+  student.materia?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   return (
@@ -122,8 +122,8 @@ export default function Estudiantes() {
             setEditingStudent(null);
             setShowForm(true);
           }}
-          className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
-        >
+          className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+
           <Plus className="w-5 h-5 mr-2" />
           Agregar Estudiante
         </Button>
@@ -138,42 +138,42 @@ export default function Estudiantes() {
               placeholder="Buscar por nombre o materia..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 text-slate-900 dark:text-slate-200"
-            />
+              className="pl-10 text-slate-900 dark:text-slate-200" />
+
           </div>
         </CardContent>
       </Card>
 
       {/* Students List */}
-      {isLoading ? (
-        <div className="text-center py-12">
+      {isLoading ?
+      <div className="text-center py-12">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-        </div>
-      ) : filteredStudents.length === 0 ? (
-        <Card className="border-none shadow-lg dark:bg-slate-800">
+        </div> :
+      filteredStudents.length === 0 ?
+      <Card className="border-none shadow-lg dark:bg-slate-800">
           <CardContent className="p-12 text-center">
             <Users className="w-16 h-16 text-slate-300 dark:text-slate-600 mx-auto mb-4" />
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               {searchTerm ? "No se encontraron estudiantes" : "Aún no tienes estudiantes registrados"}
             </p>
           </CardContent>
-        </Card>
-      ) : (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredStudents.map((student) => (
-            <Card key={student.id} className="border-none shadow-lg hover:shadow-xl transition-shadow dark:bg-slate-800">
+        </Card> :
+
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredStudents.map((student) =>
+        <Card key={student.id} className="border-none shadow-lg hover:shadow-xl transition-shadow dark:bg-slate-800">
               <CardHeader className="pb-3">
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
-                    <CardTitle className="text-lg mb-2 dark:text-slate-100">{student.nombre_completo}</CardTitle>
+                    <CardTitle className="text-slate-800 mb-2 text-lg font-semibold tracking-tight dark:text-slate-100">{student.nombre_completo}</CardTitle>
                     <div className="flex gap-2 flex-wrap">
                       <Badge variant="outline" className="dark:border-slate-600 dark:text-slate-400">{student.nivel}</Badge>
                       {student.grado && <Badge variant="outline" className="dark:border-slate-600 dark:text-slate-400">{student.grado}</Badge>}
                       <Badge className={
-                        student.estado === 'Activo' ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' :
-                        student.estado === 'En Observación' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400' :
-                        'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
-                      }>
+                  student.estado === 'Activo' ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' :
+                  student.estado === 'En Observación' ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400' :
+                  'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
+                  }>
                         {student.estado}
                       </Badge>
                     </div>
@@ -181,9 +181,9 @@ export default function Estudiantes() {
                 </div>
               </CardHeader>
               <CardContent className="space-y-4">
-                {student.materia && (
-                  <p className="text-sm text-slate-600 dark:text-slate-400">📚 {student.materia}</p>
-                )}
+                {student.materia &&
+            <p className="text-sm text-slate-600 dark:text-slate-400">📚 {student.materia}</p>
+            }
                 
                 <div>
                   <div className="flex justify-between text-sm mb-1">
@@ -201,36 +201,36 @@ export default function Estudiantes() {
                   <Progress value={student.asistencia || 0} className="h-2" />
                 </div>
 
-                {student.notas && (
-                  <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
+                {student.notas &&
+            <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
                     {student.notas}
                   </p>
-                )}
+            }
 
                 <div className="flex gap-2 pt-2">
                   <Button
-                    variant="outline"
-                    size="sm"
-                    className="flex-1 dark:border-slate-600 dark:text-slate-300"
-                    onClick={() => handleEdit(student)}
-                  >
+                variant="outline"
+                size="sm"
+                className="flex-1 dark:border-slate-600 dark:text-slate-300"
+                onClick={() => handleEdit(student)}>
+
                     <Edit className="w-4 h-4 mr-1" />
                     Editar
                   </Button>
                   <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => deleteMutation.mutate(student.id)}
-                    className="dark:border-slate-600 dark:hover:bg-slate-700"
-                  >
+                variant="outline"
+                size="sm"
+                onClick={() => deleteMutation.mutate(student.id)}
+                className="dark:border-slate-600 dark:hover:bg-slate-700">
+
                     <Trash2 className="w-4 h-4 text-red-500" />
                   </Button>
                 </div>
               </CardContent>
             </Card>
-          ))}
+        )}
         </div>
-      )}
+      }
 
       {/* Form Dialog */}
       <Dialog open={showForm} onOpenChange={setShowForm}>
@@ -247,8 +247,8 @@ export default function Estudiantes() {
                 value={formData.nombre_completo}
                 onChange={(e) => setFormData({ ...formData, nombre_completo: e.target.value })}
                 placeholder="Nombre del estudiante"
-                className="mt-1 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
-              />
+                className="mt-1 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200" />
+
             </div>
 
             <div className="grid grid-cols-2 gap-4">
@@ -256,8 +256,8 @@ export default function Estudiantes() {
                 <Label className="dark:text-slate-300">Nivel</Label>
                 <Select
                   value={formData.nivel}
-                  onValueChange={(value) => setFormData({ ...formData, nivel: value })}
-                >
+                  onValueChange={(value) => setFormData({ ...formData, nivel: value })}>
+
                   <SelectTrigger className="mt-1 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200">
                     <SelectValue />
                   </SelectTrigger>
@@ -275,8 +275,8 @@ export default function Estudiantes() {
                   value={formData.grado}
                   onChange={(e) => setFormData({ ...formData, grado: e.target.value })}
                   placeholder="Ej: 3° año"
-                  className="mt-1 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
-                />
+                  className="mt-1 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200" />
+
               </div>
             </div>
 
@@ -286,8 +286,8 @@ export default function Estudiantes() {
                 value={formData.materia}
                 onChange={(e) => setFormData({ ...formData, materia: e.target.value })}
                 placeholder="Materia principal"
-                className="mt-1 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
-              />
+                className="mt-1 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200" />
+
             </div>
 
             <div className="grid grid-cols-2 gap-4">
@@ -299,8 +299,8 @@ export default function Estudiantes() {
                   max="100"
                   value={formData.progreso}
                   onChange={(e) => setFormData({ ...formData, progreso: parseInt(e.target.value) || 0 })}
-                  className="mt-1 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
-                />
+                  className="mt-1 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200" />
+
               </div>
 
               <div>
@@ -311,8 +311,8 @@ export default function Estudiantes() {
                   max="100"
                   value={formData.asistencia}
                   onChange={(e) => setFormData({ ...formData, asistencia: parseInt(e.target.value) || 0 })}
-                  className="mt-1 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
-                />
+                  className="mt-1 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200" />
+
               </div>
             </div>
 
@@ -320,8 +320,8 @@ export default function Estudiantes() {
               <Label className="dark:text-slate-300">Estado</Label>
               <Select
                 value={formData.estado}
-                onValueChange={(value) => setFormData({ ...formData, estado: value })}
-              >
+                onValueChange={(value) => setFormData({ ...formData, estado: value })}>
+
                 <SelectTrigger className="mt-1 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200">
                   <SelectValue />
                 </SelectTrigger>
@@ -339,8 +339,8 @@ export default function Estudiantes() {
                 value={formData.notas}
                 onChange={(e) => setFormData({ ...formData, notas: e.target.value })}
                 placeholder="Observaciones del docente..."
-                className="mt-1 h-20 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
-              />
+                className="mt-1 h-20 text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200" />
+
             </div>
 
             <div className="flex justify-end gap-3 pt-4">
@@ -354,6 +354,6 @@ export default function Estudiantes() {
           </div>
         </DialogContent>
       </Dialog>
-    </div>
-  );
+    </div>);
+
 }
