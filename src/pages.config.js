@@ -6,6 +6,7 @@ import Recursos from './pages/Recursos';
 import FormacionDocente from './pages/FormacionDocente';
 import Foros from './pages/Foros';
 import TutorIA from './pages/TutorIA';
+import Analytics from './pages/Analytics';
 import Layout from './Layout.jsx';
 
 
@@ -18,6 +19,7 @@ export const PAGES = {
     "FormacionDocente": FormacionDocente,
     "Foros": Foros,
     "TutorIA": TutorIA,
+    "Analytics": Analytics,
 }
 
 export const pagesConfig = {
