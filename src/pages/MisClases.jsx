@@ -8,24 +8,24 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { 
-  Calendar, 
-  BookOpen, 
-  Sparkles, 
+import {
+  Calendar,
+  BookOpen,
+  Sparkles,
   Search,
   Eye,
   Trash2,
   Share2,
   Users,
   Copy,
-  Edit
-} from "lucide-react";
+  Edit } from
+"lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  DialogTitle } from
+"@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 
@@ -45,7 +45,7 @@ export default function MisClases() {
 
   const { data: lessonPlans = [], isLoading } = useQuery({
     queryKey: ['lessonPlans'],
-    queryFn: () => base44.entities.LessonPlan.list('-created_date'),
+    queryFn: () => base44.entities.LessonPlan.list('-created_date')
   });
 
   const deleteMutation = useMutation({
@@ -53,14 +53,14 @@ export default function MisClases() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['lessonPlans'] });
       toast.success('Clase eliminada correctamente');
-    },
+    }
   });
 
   const updateMutation = useMutation({
     mutationFn: ({ id, data }) => base44.entities.LessonPlan.update(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['lessonPlans'] });
-    },
+    }
   });
 
   const createMutation = useMutation({
@@ -68,7 +68,7 @@ export default function MisClases() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['lessonPlans'] });
       toast.success('Clase copiada correctamente');
-    },
+    }
   });
 
   const toggleCompartir = (lesson) => {
@@ -98,13 +98,13 @@ export default function MisClases() {
     createMutation.mutate(nuevaClase);
   };
 
-  const misClases = lessonPlans.filter(l => l.created_by === user?.email);
-  const clasesCompartidas = lessonPlans.filter(l => l.compartida && l.created_by !== user?.email);
+  const misClases = lessonPlans.filter((l) => l.created_by === user?.email);
+  const clasesCompartidas = lessonPlans.filter((l) => l.compartida && l.created_by !== user?.email);
 
   const filterLessons = (lessonList) => {
-    return lessonList.filter(lesson => {
+    return lessonList.filter((lesson) => {
       const matchesSearch = lesson.titulo.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                           lesson.materia.toLowerCase().includes(searchTerm.toLowerCase());
+      lesson.materia.toLowerCase().includes(searchTerm.toLowerCase());
       const matchesNivel = filterNivel === "Todos" || lesson.nivel === filterNivel;
       const matchesEstado = filterEstado === "Todos" || lesson.estado === filterEstado;
       return matchesSearch && matchesNivel && matchesEstado;
@@ -113,32 +113,32 @@ export default function MisClases() {
 
   const LessonCard = ({ lesson, showShareButton = false, showCopyButton = false }) => {
     const isMine = lesson.created_by === user?.email;
-    
+
     return (
       <Card className="border-none shadow-lg hover:shadow-xl transition-shadow dark:bg-slate-800">
         <CardHeader className="pb-3">
           <div className="flex items-start justify-between mb-2">
             <Badge className={
-              lesson.estado === 'Completada' ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' :
-              lesson.estado === 'En Progreso' ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400' :
-              lesson.estado === 'Planificada' ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400' :
-              'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
+            lesson.estado === 'Completada' ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' :
+            lesson.estado === 'En Progreso' ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400' :
+            lesson.estado === 'Planificada' ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400' :
+            'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
             }>
               {lesson.estado}
             </Badge>
             <div className="flex gap-1">
-              {lesson.generada_con_ia && (
-                <Sparkles className="w-4 h-4 text-purple-500" />
-              )}
-              {lesson.compartida && (
-                <Badge className="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 ml-1">
+              {lesson.generada_con_ia &&
+              <Sparkles className="w-4 h-4 text-purple-500" />
+              }
+              {lesson.compartida &&
+              <Badge className="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 ml-1">
                   <Users className="w-3 h-3 mr-1" />
                   Compartida
                 </Badge>
-              )}
+              }
             </div>
           </div>
-          <CardTitle className="text-lg line-clamp-2 dark:text-slate-100">
+          <CardTitle className="text-slate-700 text-lg font-semibold tracking-tight line-clamp-2 dark:text-slate-100">
             {lesson.titulo}
           </CardTitle>
         </CardHeader>
@@ -152,70 +152,70 @@ export default function MisClases() {
               <Calendar className="w-4 h-4" />
               <span>{lesson.nivel} • {lesson.duracion}</span>
             </div>
-            {lesson.autor_nombre && !isMine && (
-              <p className="text-xs text-slate-500 dark:text-slate-400">Por: {lesson.autor_nombre}</p>
-            )}
-            {lesson.copiada_de_id && (
-              <Badge variant="outline" className="text-xs dark:border-slate-600 dark:text-slate-400">Copiada</Badge>
-            )}
+            {lesson.autor_nombre && !isMine &&
+            <p className="text-xs text-slate-500 dark:text-slate-400">Por: {lesson.autor_nombre}</p>
+            }
+            {lesson.copiada_de_id &&
+            <Badge variant="outline" className="text-xs dark:border-slate-600 dark:text-slate-400">Copiada</Badge>
+            }
           </div>
           <div className="flex gap-2">
             <Button
               variant="outline"
               size="sm"
               className="flex-1 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-700"
-              onClick={() => setSelectedLesson(lesson)}
-            >
+              onClick={() => setSelectedLesson(lesson)}>
+
               <Eye className="w-4 h-4 mr-1" />
               Ver
             </Button>
-            {isMine && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => navigate(createPageUrl("EditarClase") + `?id=${lesson.id}`)}
-                title="Editar colaborativamente"
-                className="dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-700"
-              >
+            {isMine &&
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => navigate(createPageUrl("EditarClase") + `?id=${lesson.id}`)}
+              title="Editar colaborativamente"
+              className="dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-700">
+
                 <Edit className="w-4 h-4 text-blue-500" />
               </Button>
-            )}
-            {showShareButton && isMine && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => toggleCompartir(lesson)}
-                title={lesson.compartida ? "Dejar de compartir" : "Compartir"}
-                className="dark:border-slate-600 dark:hover:bg-slate-700"
-              >
+            }
+            {showShareButton && isMine &&
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => toggleCompartir(lesson)}
+              title={lesson.compartida ? "Dejar de compartir" : "Compartir"}
+              className="dark:border-slate-600 dark:hover:bg-slate-700">
+
                 <Share2 className={`w-4 h-4 ${lesson.compartida ? 'text-green-500' : 'text-slate-400'}`} />
               </Button>
-            )}
-            {showCopyButton && !isMine && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => copiarClase(lesson)}
-                title="Copiar a mis clases"
-                className="dark:border-slate-600 dark:hover:bg-slate-700"
-              >
+            }
+            {showCopyButton && !isMine &&
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => copiarClase(lesson)}
+              title="Copiar a mis clases"
+              className="dark:border-slate-600 dark:hover:bg-slate-700">
+
                 <Copy className="w-4 h-4 text-blue-500" />
               </Button>
-            )}
-            {isMine && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => deleteMutation.mutate(lesson.id)}
-                className="dark:border-slate-600 dark:hover:bg-slate-700"
-              >
+            }
+            {isMine &&
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => deleteMutation.mutate(lesson.id)}
+              className="dark:border-slate-600 dark:hover:bg-slate-700">
+
                 <Trash2 className="w-4 h-4 text-red-500" />
               </Button>
-            )}
+            }
           </div>
         </CardContent>
-      </Card>
-    );
+      </Card>);
+
   };
 
   return (
@@ -239,8 +239,8 @@ export default function MisClases() {
                 placeholder="Buscar por título o materia..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
-              />
+                className="pl-10 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200" />
+
             </div>
             <Select value={filterNivel} onValueChange={setFilterNivel}>
               <SelectTrigger className="dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200">
@@ -280,51 +280,51 @@ export default function MisClases() {
         </TabsList>
 
         <TabsContent value="mis-clases">
-          {isLoading ? (
-            <div className="text-center py-12">
+          {isLoading ?
+          <div className="text-center py-12">
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-            </div>
-          ) : filterLessons(misClases).length === 0 ? (
-            <Card className="border-none shadow-lg dark:bg-slate-800">
+            </div> :
+          filterLessons(misClases).length === 0 ?
+          <Card className="border-none shadow-lg dark:bg-slate-800">
               <CardContent className="p-12 text-center">
                 <Calendar className="w-16 h-16 text-slate-300 dark:text-slate-600 mx-auto mb-4" />
                 <p className="text-slate-500 dark:text-slate-400 text-lg">
-                  {searchTerm || filterNivel !== "Todos" || filterEstado !== "Todos"
-                    ? "No se encontraron clases con esos filtros"
-                    : "Aún no tienes clases planificadas"}
+                  {searchTerm || filterNivel !== "Todos" || filterEstado !== "Todos" ?
+                "No se encontraron clases con esos filtros" :
+                "Aún no tienes clases planificadas"}
                 </p>
               </CardContent>
-            </Card>
-          ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filterLessons(misClases).map((lesson) => (
-                <LessonCard key={lesson.id} lesson={lesson} showShareButton />
-              ))}
+            </Card> :
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filterLessons(misClases).map((lesson) =>
+            <LessonCard key={lesson.id} lesson={lesson} showShareButton />
+            )}
             </div>
-          )}
+          }
         </TabsContent>
 
         <TabsContent value="compartidas">
-          {isLoading ? (
-            <div className="text-center py-12">
+          {isLoading ?
+          <div className="text-center py-12">
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-            </div>
-          ) : filterLessons(clasesCompartidas).length === 0 ? (
-            <Card className="border-none shadow-lg dark:bg-slate-800">
+            </div> :
+          filterLessons(clasesCompartidas).length === 0 ?
+          <Card className="border-none shadow-lg dark:bg-slate-800">
               <CardContent className="p-12 text-center">
                 <Users className="w-16 h-16 text-slate-300 dark:text-slate-600 mx-auto mb-4" />
                 <p className="text-slate-500 dark:text-slate-400 text-lg">
                   No hay clases compartidas por otros docentes aún
                 </p>
               </CardContent>
-            </Card>
-          ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filterLessons(clasesCompartidas).map((lesson) => (
-                <LessonCard key={lesson.id} lesson={lesson} showCopyButton />
-              ))}
+            </Card> :
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filterLessons(clasesCompartidas).map((lesson) =>
+            <LessonCard key={lesson.id} lesson={lesson} showCopyButton />
+            )}
             </div>
-          )}
+          }
         </TabsContent>
       </Tabs>
 
@@ -338,15 +338,15 @@ export default function MisClases() {
               <span className="text-sm text-slate-600 dark:text-slate-400">
                 {selectedLesson?.materia} • {selectedLesson?.nivel}
               </span>
-              {selectedLesson?.autor_nombre && selectedLesson?.created_by !== user?.email && (
-                <span className="text-sm text-slate-500 dark:text-slate-400">
+              {selectedLesson?.autor_nombre && selectedLesson?.created_by !== user?.email &&
+              <span className="text-sm text-slate-500 dark:text-slate-400">
                   Por: {selectedLesson.autor_nombre}
                 </span>
-              )}
+              }
             </div>
           </DialogHeader>
-          {selectedLesson && (
-            <div className="space-y-6 mt-4">
+          {selectedLesson &&
+          <div className="space-y-6 mt-4">
               <div>
                 <h3 className="font-semibold text-slate-900 dark:text-slate-100 mb-2">🎯 Objetivos</h3>
                 <p className="text-slate-700 dark:text-slate-300 whitespace-pre-wrap">{selectedLesson.objetivos}</p>
@@ -367,22 +367,22 @@ export default function MisClases() {
                 <h3 className="font-semibold text-slate-900 dark:text-slate-100 mb-2">✅ Evaluación</h3>
                 <p className="text-slate-700 dark:text-slate-300 whitespace-pre-wrap">{selectedLesson.evaluacion}</p>
               </div>
-              {selectedLesson.created_by !== user?.email && (
-                <Button
-                  onClick={() => {
-                    copiarClase(selectedLesson);
-                    setSelectedLesson(null);
-                  }}
-                  className="w-full"
-                >
+              {selectedLesson.created_by !== user?.email &&
+            <Button
+              onClick={() => {
+                copiarClase(selectedLesson);
+                setSelectedLesson(null);
+              }}
+              className="w-full">
+
                   <Copy className="w-4 h-4 mr-2" />
                   Copiar a Mis Clases
                 </Button>
-              )}
+            }
             </div>
-          )}
+          }
         </DialogContent>
       </Dialog>
-    </div>
-  );
+    </div>);
+
 }
