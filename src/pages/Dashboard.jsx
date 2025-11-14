@@ -15,13 +15,16 @@ import {
   Brain,
   Target,
   FileText,
-  Route
+  Route,
+  Zap
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import StudentNotesDialog from "../components/StudentNotesDialog";
+import ClassSummaryCard from "../components/dashboard/ClassSummaryCard";
+import CommonStrugglesCard from "../components/dashboard/CommonStrugglesCard";
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -62,17 +65,14 @@ export default function Dashboard() {
   const activeStudents = students.filter(s => s.estado === "Activo").length;
   const completedLessons = lessonPlans.filter(l => l.estado === "Completada").length;
 
-  // Estudiantes que requieren atención inmediata
   const studentsNeedingAttention = students
     .filter(s => (s.progreso || 0) < 50 || (s.asistencia || 0) < 70)
     .slice(0, 5);
 
-  // Insights críticos recientes
   const criticalInsights = aiInsights
     .filter(i => i.nivel_riesgo === "Crítico" || i.nivel_riesgo === "Alto")
     .slice(0, 3);
 
-  // Estudiantes con rutas activas
   const studentsWithPaths = students
     .filter(s => learningPaths.some(p => p.estudiante_id === s.id && p.activa))
     .slice(0, 4);
@@ -82,27 +82,47 @@ export default function Dashboard() {
     setShowNotesDialog(true);
   };
 
+  const handleQuickAction = (action, studentId = null) => {
+    if (action === 'remedial') {
+      navigate(createPageUrl("ActividadesDiferenciadas") + "?nivel_rendimiento=Bajo");
+    } else if (action === 'enrichment') {
+      navigate(createPageUrl("ActividadesDiferenciadas") + "?nivel_rendimiento=Alto");
+    } else if (action === 'feedback') {
+      navigate(createPageUrl("RetroalimentacionIA"));
+    } else if (action === 'evaluation') {
+      navigate(createPageUrl("GenerarEvaluacion"));
+    }
+  };
+
   return (
     <div className="p-6 lg:p-8 space-y-6">
-      {/* Header */}
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
         <div>
           <h1 className="text-3xl lg:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-2">
             Panel del Docente
           </h1>
           <p className="text-slate-600 dark:text-slate-400 text-lg">
-            Vista general y acciones prioritarias
+            Vista integral con análisis inteligente de tu clase
           </p>
         </div>
-        <Link to={createPageUrl("GenerarClase")}>
-          <Button className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg">
-            <Sparkles className="w-5 h-5 mr-2" />
-            Generar Clase con IA
+        <div className="flex gap-3">
+          <Button 
+            onClick={() => handleQuickAction('remedial')}
+            variant="outline"
+            className="dark:border-slate-600 dark:text-slate-300"
+          >
+            <Zap className="w-4 h-4 mr-2" />
+            Refuerzo Rápido
           </Button>
-        </Link>
+          <Link to={createPageUrl("GenerarClase")}>
+            <Button className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg">
+              <Sparkles className="w-5 h-5 mr-2" />
+              Generar Clase con IA
+            </Button>
+          </Link>
+        </div>
       </div>
 
-      {/* Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <Card className="border-none shadow-lg bg-gradient-to-br from-blue-500 to-blue-600 text-white">
           <CardHeader className="pb-3">
@@ -165,7 +185,11 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      {/* Critical Alerts Section */}
+      <div className="grid lg:grid-cols-2 gap-6">
+        <ClassSummaryCard students={students} />
+        <CommonStrugglesCard students={students} aiInsights={aiInsights} />
+      </div>
+
       {criticalInsights.length > 0 && (
         <Card className="border-none shadow-lg border-l-4 border-l-red-500 dark:bg-slate-800">
           <CardHeader className="pb-3">
@@ -205,14 +229,24 @@ export default function Dashboard() {
                       <span>Confianza: {insight.confianza_analisis}%</span>
                     </div>
                   </div>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => navigate(createPageUrl("Analytics"))}
-                    className="dark:border-slate-600 dark:text-slate-300"
-                  >
-                    Ver detalles
-                  </Button>
+                  <div className="flex flex-col gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => navigate(createPageUrl("Analytics"))}
+                      className="dark:border-slate-600 dark:text-slate-300"
+                    >
+                      Ver detalles
+                    </Button>
+                    <Button
+                      size="sm"
+                      className="bg-orange-600 hover:bg-orange-700 text-white"
+                      onClick={() => handleQuickAction('remedial')}
+                    >
+                      <Zap className="w-4 h-4 mr-1" />
+                      Actividades
+                    </Button>
+                  </div>
                 </div>
               </div>
             ))}
@@ -220,9 +254,7 @@ export default function Dashboard() {
         </Card>
       )}
 
-      {/* Main Content Grid */}
       <div className="grid lg:grid-cols-3 gap-6">
-        {/* Students Needing Attention */}
         <Card className="border-none shadow-lg dark:bg-slate-800">
           <CardHeader className="border-b border-slate-100 dark:border-slate-700">
             <div className="flex items-center justify-between">
@@ -284,7 +316,6 @@ export default function Dashboard() {
           </CardContent>
         </Card>
 
-        {/* Learning Paths Quick Access */}
         <Card className="border-none shadow-lg dark:bg-slate-800">
           <CardHeader className="border-b border-slate-100 dark:border-slate-700">
             <div className="flex items-center justify-between">
@@ -349,108 +380,66 @@ export default function Dashboard() {
           </CardContent>
         </Card>
 
-        {/* Quick Actions */}
         <Card className="border-none shadow-lg dark:bg-slate-800">
           <CardHeader className="border-b border-slate-100 dark:border-slate-700">
-            <CardTitle className="text-xl font-bold text-slate-900 dark:text-slate-100">
-              Acciones Rápidas
+            <CardTitle className="text-xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <Zap className="w-5 h-5 text-yellow-600" />
+              Acciones Rápidas con IA
             </CardTitle>
           </CardHeader>
           <CardContent className="p-6 space-y-3">
-            <Link to={createPageUrl("GenerarClase")} className="block">
-              <div className="p-3 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-950/30 dark:to-purple-950/30 rounded-lg hover:shadow-md transition-all border border-blue-100 dark:border-blue-900/50 cursor-pointer">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
-                    <Sparkles className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-slate-900 dark:text-slate-100 text-sm">
-                      Generar Clase
-                    </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-400">
-                      Planifica con IA
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </Link>
+            <Button
+              onClick={() => handleQuickAction('remedial')}
+              className="w-full bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 justify-start"
+            >
+              <Target className="w-4 h-4 mr-2" />
+              Actividades de Refuerzo
+            </Button>
+            <Button
+              onClick={() => handleQuickAction('enrichment')}
+              className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 justify-start"
+            >
+              <Award className="w-4 h-4 mr-2" />
+              Actividades de Extensión
+            </Button>
+            <Button
+              onClick={() => handleQuickAction('feedback')}
+              className="w-full bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 justify-start"
+            >
+              <FileText className="w-4 h-4 mr-2" />
+              Retroalimentación Automática
+            </Button>
+            <Button
+              onClick={() => handleQuickAction('evaluation')}
+              className="w-full bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700 justify-start"
+            >
+              <BookOpen className="w-4 h-4 mr-2" />
+              Generar Evaluación
+            </Button>
 
-            <Link to={createPageUrl("Analytics")} className="block">
-              <div className="p-3 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-950/30 dark:to-pink-950/30 rounded-lg hover:shadow-md transition-all border border-purple-100 dark:border-purple-900/50 cursor-pointer">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-lg flex items-center justify-center">
-                    <Brain className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-slate-900 dark:text-slate-100 text-sm">
-                      Análisis IA
-                    </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-400">
-                      Insights predictivos
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </Link>
-
-            <Link to={createPageUrl("Estudiantes")} className="block">
-              <div className="p-3 bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30 rounded-lg hover:shadow-md transition-all border border-green-100 dark:border-green-900/50 cursor-pointer">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-gradient-to-br from-green-600 to-emerald-600 rounded-lg flex items-center justify-center">
-                    <Users className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-slate-900 dark:text-slate-100 text-sm">
-                      Estudiantes
-                    </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-400">
-                      Gestión y progreso
-                    </p>
+            <div className="pt-3 border-t border-slate-200 dark:border-slate-700">
+              <Link to={createPageUrl("Analytics")} className="block">
+                <div className="p-3 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-950/30 dark:to-pink-950/30 rounded-lg hover:shadow-md transition-all border border-purple-100 dark:border-purple-900/50 cursor-pointer">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-600 rounded-lg flex items-center justify-center">
+                      <Brain className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-slate-900 dark:text-slate-100 text-sm">
+                        Análisis IA Completo
+                      </h3>
+                      <p className="text-xs text-slate-600 dark:text-slate-400">
+                        Insights predictivos
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </Link>
-
-            <Link to={createPageUrl("RutasAprendizaje")} className="block">
-              <div className="p-3 bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-indigo-950/30 dark:to-blue-950/30 rounded-lg hover:shadow-md transition-all border border-indigo-100 dark:border-indigo-900/50 cursor-pointer">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-gradient-to-br from-indigo-600 to-blue-600 rounded-lg flex items-center justify-center">
-                    <Route className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-slate-900 dark:text-slate-100 text-sm">
-                      Rutas de Aprendizaje
-                    </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-400">
-                      Personalización
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </Link>
-
-            <Link to={createPageUrl("Recursos")} className="block">
-              <div className="p-3 bg-gradient-to-br from-orange-50 to-amber-50 dark:from-orange-950/30 dark:to-amber-950/30 rounded-lg hover:shadow-md transition-all border border-orange-100 dark:border-orange-900/50 cursor-pointer">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-gradient-to-br from-orange-600 to-amber-600 rounded-lg flex items-center justify-center">
-                    <BookOpen className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-slate-900 dark:text-slate-100 text-sm">
-                      Recursos
-                    </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-400">
-                      Material educativo
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </Link>
+              </Link>
+            </div>
           </CardContent>
         </Card>
       </div>
 
-      {/* Student Notes Dialog */}
       <StudentNotesDialog
         student={selectedStudent}
         isOpen={showNotesDialog}
