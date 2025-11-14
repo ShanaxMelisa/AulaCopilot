@@ -46,10 +46,10 @@ export default function Dashboard() {
       {/* Header */}
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
         <div>
-          <h1 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-2">
+          <h1 className="text-3xl lg:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-2">
             Bienvenido a AulaCopilot
           </h1>
-          <p className="text-slate-600 text-lg">
+          <p className="text-slate-600 dark:text-slate-400 text-lg">
             Tu asistente inteligente para la educación del siglo XXI
           </p>
         </div>
@@ -127,14 +127,14 @@ export default function Dashboard() {
       {/* Main Content Grid */}
       <div className="grid lg:grid-cols-3 gap-6">
         {/* Recent Lessons */}
-        <Card className="lg:col-span-2 border-none shadow-lg">
-          <CardHeader className="border-b border-slate-100">
+        <Card className="lg:col-span-2 border-none shadow-lg dark:bg-slate-800 dark:shadow-slate-900/50">
+          <CardHeader className="border-b border-slate-100 dark:border-slate-700">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-xl font-bold text-slate-900">
+              <CardTitle className="text-xl font-bold text-slate-900 dark:text-slate-100">
                 Clases Recientes
               </CardTitle>
               <Link to={createPageUrl("MisClases")}>
-                <Button variant="ghost" size="sm">
+                <Button variant="ghost" size="sm" className="dark:hover:bg-slate-700 dark:text-slate-300">
                   Ver todas <ArrowRight className="w-4 h-4 ml-1" />
                 </Button>
               </Link>
@@ -143,12 +143,12 @@ export default function Dashboard() {
           <CardContent className="p-6">
             {lessonPlans.length === 0 ? (
               <div className="text-center py-12">
-                <Calendar className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-                <p className="text-slate-500 mb-4">
+                <Calendar className="w-16 h-16 text-slate-300 dark:text-slate-600 mx-auto mb-4" />
+                <p className="text-slate-500 dark:text-slate-400 mb-4">
                   Aún no tienes clases planificadas
                 </p>
                 <Link to={createPageUrl("GenerarClase")}>
-                  <Button variant="outline">
+                  <Button variant="outline" className="dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-700">
                     <Sparkles className="w-4 h-4 mr-2" />
                     Crear primera clase
                   </Button>
@@ -159,13 +159,13 @@ export default function Dashboard() {
                 {lessonPlans.slice(0, 5).map((lesson) => (
                   <div
                     key={lesson.id}
-                    className="flex items-center justify-between p-4 bg-slate-50 rounded-xl hover:bg-slate-100 transition-colors"
+                    className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-700/50 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
                   >
                     <div className="flex-1">
-                      <h3 className="font-semibold text-slate-900 mb-1">
+                      <h3 className="font-semibold text-slate-900 dark:text-slate-100 mb-1">
                         {lesson.titulo}
                       </h3>
-                      <div className="flex items-center gap-3 text-sm text-slate-600">
+                      <div className="flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400">
                         <span className="flex items-center gap-1">
                           <BookOpen className="w-3 h-3" />
                           {lesson.materia}
@@ -175,7 +175,7 @@ export default function Dashboard() {
                         {lesson.generada_con_ia && (
                           <>
                             <span>•</span>
-                            <span className="flex items-center gap-1 text-purple-600">
+                            <span className="flex items-center gap-1 text-purple-600 dark:text-purple-400">
                               <Sparkles className="w-3 h-3" />
                               IA
                             </span>
@@ -185,10 +185,10 @@ export default function Dashboard() {
                     </div>
                     <div className="text-right">
                       <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${
-                        lesson.estado === 'Completada' ? 'bg-green-100 text-green-700' :
-                        lesson.estado === 'En Progreso' ? 'bg-blue-100 text-blue-700' :
-                        lesson.estado === 'Planificada' ? 'bg-purple-100 text-purple-700' :
-                        'bg-slate-100 text-slate-700'
+                        lesson.estado === 'Completada' ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' :
+                        lesson.estado === 'En Progreso' ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400' :
+                        lesson.estado === 'Planificada' ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400' :
+                        'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
                       }`}>
                         {lesson.estado}
                       </span>
@@ -201,72 +201,72 @@ export default function Dashboard() {
         </Card>
 
         {/* Quick Actions */}
-        <Card className="border-none shadow-lg">
-          <CardHeader className="border-b border-slate-100">
-            <CardTitle className="text-xl font-bold text-slate-900">
+        <Card className="border-none shadow-lg dark:bg-slate-800 dark:shadow-slate-900/50">
+          <CardHeader className="border-b border-slate-100 dark:border-slate-700">
+            <CardTitle className="text-xl font-bold text-slate-900 dark:text-slate-100">
               Acciones Rápidas
             </CardTitle>
           </CardHeader>
           <CardContent className="p-6 space-y-3">
             <Link to={createPageUrl("GenerarClase")} className="block">
-              <div className="p-4 bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl hover:shadow-md transition-all border border-blue-100 cursor-pointer">
+              <div className="p-4 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-950/30 dark:to-purple-950/30 rounded-xl hover:shadow-md transition-all border border-blue-100 dark:border-blue-900/50 cursor-pointer">
                 <div className="flex items-center gap-3 mb-2">
                   <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
                     <Sparkles className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="font-semibold text-slate-900">
+                  <h3 className="font-semibold text-slate-900 dark:text-slate-100">
                     Generar Clase
                   </h3>
                 </div>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-slate-600 dark:text-slate-400">
                   Crea un plan de clase personalizado con IA
                 </p>
               </div>
             </Link>
 
             <Link to={createPageUrl("Estudiantes")} className="block">
-              <div className="p-4 bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl hover:shadow-md transition-all border border-green-100 cursor-pointer">
+              <div className="p-4 bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30 rounded-xl hover:shadow-md transition-all border border-green-100 dark:border-green-900/50 cursor-pointer">
                 <div className="flex items-center gap-3 mb-2">
                   <div className="w-10 h-10 bg-gradient-to-br from-green-600 to-emerald-600 rounded-lg flex items-center justify-center">
                     <Users className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="font-semibold text-slate-900">
+                  <h3 className="font-semibold text-slate-900 dark:text-slate-100">
                     Gestionar Estudiantes
                   </h3>
                 </div>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-slate-600 dark:text-slate-400">
                   Ver y actualizar el progreso de tus estudiantes
                 </p>
               </div>
             </Link>
 
             <Link to={createPageUrl("Recursos")} className="block">
-              <div className="p-4 bg-gradient-to-br from-orange-50 to-amber-50 rounded-xl hover:shadow-md transition-all border border-orange-100 cursor-pointer">
+              <div className="p-4 bg-gradient-to-br from-orange-50 to-amber-50 dark:from-orange-950/30 dark:to-amber-950/30 rounded-xl hover:shadow-md transition-all border border-orange-100 dark:border-orange-900/50 cursor-pointer">
                 <div className="flex items-center gap-3 mb-2">
                   <div className="w-10 h-10 bg-gradient-to-br from-orange-600 to-amber-600 rounded-lg flex items-center justify-center">
                     <BookOpen className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="font-semibold text-slate-900">
+                  <h3 className="font-semibold text-slate-900 dark:text-slate-100">
                     Explorar Recursos
                   </h3>
                 </div>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-slate-600 dark:text-slate-400">
                   Accede a materiales educativos organizados
                 </p>
               </div>
             </Link>
 
             <Link to={createPageUrl("FormacionDocente")} className="block">
-              <div className="p-4 bg-gradient-to-br from-indigo-50 to-blue-50 rounded-xl hover:shadow-md transition-all border border-indigo-100 cursor-pointer">
+              <div className="p-4 bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-indigo-950/30 dark:to-blue-950/30 rounded-xl hover:shadow-md transition-all border border-indigo-100 dark:border-indigo-900/50 cursor-pointer">
                 <div className="flex items-center gap-3 mb-2">
                   <div className="w-10 h-10 bg-gradient-to-br from-indigo-600 to-blue-600 rounded-lg flex items-center justify-center">
                     <TrendingUp className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="font-semibold text-slate-900">
+                  <h3 className="font-semibold text-slate-900 dark:text-slate-100">
                     Formación Continua
                   </h3>
                 </div>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-slate-600 dark:text-slate-400">
                   Recursos para tu desarrollo profesional
                 </p>
               </div>
