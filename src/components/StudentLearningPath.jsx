@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, Sparkles, CheckCircle, Circle, BookOpen, Target, Trophy, Star } from "lucide-react";
+import { Loader2, Sparkles, CheckCircle, Circle, BookOpen, Target, Trophy, Star, Brain } from "lucide-react";
 import { toast } from "sonner";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import GamificationPanel from "./GamificationPanel";
@@ -16,6 +16,7 @@ import GamificationPanel from "./GamificationPanel";
 export default function StudentLearningPath({ student, onClose }) {
   const queryClient = useQueryClient();
   const [isGenerating, setIsGenerating] = useState(false);
+  const [isGeneratingMaterial, setIsGeneratingMaterial] = useState(false);
   const [formData, setFormData] = useState({
     materia: student.materia || "",
     nivel: student.nivel || "Secundaria",
@@ -89,7 +90,6 @@ export default function StudentLearningPath({ student, onClose }) {
       queryClient.invalidateQueries({ queryKey: ['studentRecommendations', student.id] });
       
       if (completada) {
-        // Otorgar puntos por completar actividad
         const puntosActuales = student.puntos_totales || 0;
         const nuevosPuntos = puntosActuales + 10;
         
@@ -100,10 +100,8 @@ export default function StudentLearningPath({ student, onClose }) {
 
         toast.success('¡+10 puntos! 🌟');
 
-        // Check for achievements
         const completadas = recommendations.filter(r => r.completada).length + 1;
         
-        // Primera actividad completada
         if (completadas === 1) {
           await createAchievementMutation.mutateAsync({
             estudiante_id: student.id,
@@ -122,7 +120,6 @@ export default function StudentLearningPath({ student, onClose }) {
           toast.success('¡Nuevo logro desbloqueado: Primer Paso! +50 puntos 🥉');
         }
 
-        // 5 actividades completadas
         if (completadas === 5) {
           await createAchievementMutation.mutateAsync({
             estudiante_id: student.id,
@@ -141,7 +138,6 @@ export default function StudentLearningPath({ student, onClose }) {
           toast.success('¡Nuevo logro desbloqueado: En Racha! +100 puntos 🥈');
         }
 
-        // 10 actividades completadas
         if (completadas === 10) {
           await createAchievementMutation.mutateAsync({
             estudiante_id: student.id,
@@ -160,7 +156,6 @@ export default function StudentLearningPath({ student, onClose }) {
           toast.success('¡Nuevo logro desbloqueado: Imparable! +200 puntos 🥇');
         }
 
-        // Progreso alto
         if (student.progreso >= 80 && !achievements.some(a => a.categoria === "Progreso" && a.tipo === "Oro")) {
           await createAchievementMutation.mutateAsync({
             estudiante_id: student.id,
@@ -268,7 +263,6 @@ Responde en formato JSON.`;
         });
       }
 
-      // Otorgar logro por crear primera ruta
       if (achievements.length === 0) {
         await createAchievementMutation.mutateAsync({
           estudiante_id: student.id,
@@ -293,6 +287,80 @@ Responde en formato JSON.`;
       console.error(error);
     }
     setIsGenerating(false);
+  };
+
+  const generateAdditionalMaterial = async () => {
+    if (!existingPath) {
+      toast.error('Primero debes crear una ruta de aprendizaje');
+      return;
+    }
+
+    setIsGeneratingMaterial(true);
+    try {
+      const completedRecs = recommendations.filter(r => r.completada);
+      const pendingRecs = recommendations.filter(r => !r.completada);
+
+      const prompt = `Eres un pedagogo experto. Basándote en el progreso del estudiante, genera material de estudio y ejercicios adicionales personalizados:
+
+Estudiante: ${student.nombre_completo}
+Nivel: ${existingPath.nivel}
+Materia: ${existingPath.materia}
+Progreso actual: ${student.progreso}%
+Estilo de aprendizaje: ${existingPath.estilo_aprendizaje}
+Áreas de mejora: ${existingPath.areas_mejora}
+
+Actividades completadas: ${completedRecs.length}
+Actividades pendientes: ${pendingRecs.length}
+
+${student.progreso < 50 ? 'El estudiante tiene dificultades y necesita refuerzo intensivo.' : student.progreso < 70 ? 'El estudiante progresa pero necesita más práctica.' : 'El estudiante va bien, sugerir desafíos avanzados.'}
+
+Genera 3-5 nuevas recomendaciones de material de estudio o ejercicios que:
+1. Sean específicos para sus áreas de dificultad
+2. Se adapten a su estilo de aprendizaje
+3. Sean progresivos en dificultad
+4. Incluyan recursos prácticos y ejercicios concretos
+
+Responde en formato JSON.`;
+
+      const result = await base44.integrations.Core.InvokeLLM({
+        prompt,
+        response_json_schema: {
+          type: "object",
+          properties: {
+            recomendaciones: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  titulo: { type: "string" },
+                  descripcion: { type: "string" },
+                  tipo: { type: "string" },
+                  prioridad: { type: "number" }
+                }
+              }
+            }
+          }
+        }
+      });
+
+      for (const rec of result.recomendaciones) {
+        await createRecommendationMutation.mutateAsync({
+          learning_path_id: existingPath.id,
+          estudiante_id: student.id,
+          tipo: rec.tipo,
+          titulo: rec.titulo,
+          descripcion: rec.descripcion,
+          prioridad: rec.prioridad,
+          completada: false
+        });
+      }
+
+      toast.success(`¡${result.recomendaciones.length} nuevas actividades generadas!`);
+    } catch (error) {
+      toast.error('Error al generar material adicional');
+      console.error(error);
+    }
+    setIsGeneratingMaterial(false);
   };
 
   return (
@@ -441,10 +509,31 @@ Responde en formato JSON.`;
 
             <Card className="border-none dark:bg-slate-700/50">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 dark:text-slate-100">
-                  <BookOpen className="w-5 h-5" />
-                  Actividades Recomendadas ({recommendations.filter(r => !r.completada).length} pendientes)
-                </CardTitle>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="flex items-center gap-2 dark:text-slate-100">
+                    <BookOpen className="w-5 h-5" />
+                    Actividades Recomendadas ({recommendations.filter(r => !r.completada).length} pendientes)
+                  </CardTitle>
+                  <Button
+                    onClick={generateAdditionalMaterial}
+                    disabled={isGeneratingMaterial}
+                    variant="outline"
+                    size="sm"
+                    className="dark:border-slate-600 dark:text-slate-300"
+                  >
+                    {isGeneratingMaterial ? (
+                      <>
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        Generando...
+                      </>
+                    ) : (
+                      <>
+                        <Brain className="w-4 h-4 mr-2" />
+                        Más Material IA
+                      </>
+                    )}
+                  </Button>
+                </div>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">

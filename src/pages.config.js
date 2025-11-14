@@ -11,6 +11,7 @@ import GruposTrabajo from './pages/GruposTrabajo';
 import EditarClase from './pages/EditarClase';
 import Notificaciones from './pages/Notificaciones';
 import RutasAprendizaje from './pages/RutasAprendizaje';
+import GenerarEvaluacion from './pages/GenerarEvaluacion';
 import Layout from './Layout.jsx';
 
 
@@ -28,6 +29,7 @@ export const PAGES = {
     "EditarClase": EditarClase,
     "Notificaciones": Notificaciones,
     "RutasAprendizaje": RutasAprendizaje,
+    "GenerarEvaluacion": GenerarEvaluacion,
 }
 
 export const pagesConfig = {

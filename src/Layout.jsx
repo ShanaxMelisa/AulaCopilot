@@ -15,7 +15,8 @@ import {
   Menu,
   Moon,
   Sun,
-  UsersRound
+  UsersRound,
+  FileText
 } from "lucide-react";
 import NotificationBell from "../components/NotificationBell";
 import {
@@ -60,6 +61,11 @@ const navigationItems = [
     title: "Generar Clase con IA",
     url: createPageUrl("GenerarClase"),
     icon: Sparkles,
+  },
+  {
+    title: "Generar Evaluación con IA",
+    url: createPageUrl("GenerarEvaluacion"),
+    icon: FileText,
   },
   {
     title: "Mis Clases",
