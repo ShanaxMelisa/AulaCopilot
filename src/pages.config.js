@@ -10,6 +10,7 @@ import Analytics from './pages/Analytics';
 import GruposTrabajo from './pages/GruposTrabajo';
 import EditarClase from './pages/EditarClase';
 import Notificaciones from './pages/Notificaciones';
+import RutasAprendizaje from './pages/RutasAprendizaje';
 import Layout from './Layout.jsx';
 
 
@@ -26,6 +27,7 @@ export const PAGES = {
     "GruposTrabajo": GruposTrabajo,
     "EditarClase": EditarClase,
     "Notificaciones": Notificaciones,
+    "RutasAprendizaje": RutasAprendizaje,
 }
 
 export const pagesConfig = {
