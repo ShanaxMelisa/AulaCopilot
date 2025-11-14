@@ -209,7 +209,7 @@ export default function Layout({ children, currentPageName }) {
                   <p className="font-medium text-slate-900 dark:text-slate-100 text-sm truncate">
                     {user?.full_name || 'Docente'}
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate">docente</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate">Docente</p>
                 </div>
               </div>
               <button
