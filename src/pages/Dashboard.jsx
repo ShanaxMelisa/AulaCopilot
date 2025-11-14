@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
@@ -25,6 +26,7 @@ import { Progress } from "@/components/ui/progress";
 import StudentNotesDialog from "../components/StudentNotesDialog";
 import ClassSummaryCard from "../components/dashboard/ClassSummaryCard";
 import CommonStrugglesCard from "../components/dashboard/CommonStrugglesCard";
+import QuickFeedbackWidget from "../components/dashboard/QuickFeedbackWidget";
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -189,6 +191,8 @@ export default function Dashboard() {
         <ClassSummaryCard students={students} />
         <CommonStrugglesCard students={students} aiInsights={aiInsights} />
       </div>
+
+      <QuickFeedbackWidget />
 
       {criticalInsights.length > 0 && (
         <Card className="border-none shadow-lg border-l-4 border-l-red-500 dark:bg-slate-800">
