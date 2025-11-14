@@ -202,14 +202,14 @@ export default function Layout({ children, currentPageName }) {
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
                   <span className="text-white font-semibold text-sm">
-                    {user?.full_name?.charAt(0) || 'M'}
+                    {user?.full_name?.charAt(0) || 'D'}
                   </span>
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-slate-900 dark:text-slate-100 text-sm truncate">
-                    {user?.full_name || 'Maribel Molina'}
+                    {user?.full_name || 'Docente'}
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate">docente</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{user?.email || 'docente@aulacopilot.com'}</p>
                 </div>
               </div>
               <button
