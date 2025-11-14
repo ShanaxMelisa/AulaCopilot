@@ -14,7 +14,8 @@ import {
   LogOut,
   Menu,
   Moon,
-  Sun
+  Sun,
+  UsersRound
 } from "lucide-react";
 import {
   Sidebar,
@@ -68,6 +69,11 @@ const navigationItems = [
     title: "Recursos Educativos",
     url: createPageUrl("Recursos"),
     icon: BookOpen,
+  },
+  {
+    title: "Grupos de Trabajo",
+    url: createPageUrl("GruposTrabajo"),
+    icon: UsersRound,
   },
   {
     title: "Foros de Discusión",
@@ -157,9 +163,9 @@ export default function Layout({ children, currentPageName }) {
             <SidebarGroup className="mt-4">
               <SidebarGroupContent>
                 <div className="bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-950/30 dark:to-purple-950/30 rounded-xl p-4 mx-3 border border-blue-100 dark:border-blue-900/50">
-                  <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100 mb-2">📊 Análisis</h3>
+                  <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100 mb-2">🤝 Colaboración</h3>
                   <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    Visualiza el progreso y rendimiento estudiantil
+                    Trabaja en equipo con otros docentes
                   </p>
                 </div>
               </SidebarGroupContent>
