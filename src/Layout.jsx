@@ -8,6 +8,7 @@ import {
   BookOpen, 
   GraduationCap, 
   FolderOpen,
+  MessageCircle,
   LogOut,
   Menu
 } from "lucide-react";
@@ -52,6 +53,11 @@ const navigationItems = [
     title: "Recursos Educativos",
     url: createPageUrl("Recursos"),
     icon: BookOpen,
+  },
+  {
+    title: "Foros de Discusión",
+    url: createPageUrl("Foros"),
+    icon: MessageCircle,
   },
   {
     title: "Formación Docente",
@@ -116,9 +122,9 @@ export default function Layout({ children, currentPageName }) {
             <SidebarGroup className="mt-4">
               <SidebarGroupContent>
                 <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl p-4 mx-3 border border-blue-100">
-                  <h3 className="font-semibold text-sm text-slate-900 mb-2">💡 Sugerencia</h3>
+                  <h3 className="font-semibold text-sm text-slate-900 mb-2">🤝 Colaboración</h3>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    Usa el Generador de Clases con IA para crear planes personalizados en segundos
+                    Comparte recursos y clases con otros docentes en la comunidad
                   </p>
                 </div>
               </SidebarGroupContent>

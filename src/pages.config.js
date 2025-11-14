@@ -4,6 +4,7 @@ import MisClases from './pages/MisClases';
 import Estudiantes from './pages/Estudiantes';
 import Recursos from './pages/Recursos';
 import FormacionDocente from './pages/FormacionDocente';
+import Foros from './pages/Foros';
 import Layout from './Layout.jsx';
 
 
@@ -14,6 +15,7 @@ export const PAGES = {
     "Estudiantes": Estudiantes,
     "Recursos": Recursos,
     "FormacionDocente": FormacionDocente,
+    "Foros": Foros,
 }
 
 export const pagesConfig = {
