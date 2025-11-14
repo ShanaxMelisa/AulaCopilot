@@ -17,8 +17,8 @@ import {
   Brain,
   Target,
   BarChart3,
-  Loader2
-} from "lucide-react";
+  Loader2 } from
+"lucide-react";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import { createPageUrl } from "@/utils";
@@ -37,39 +37,39 @@ export default function Analytics() {
 
   const { data: students = [], isLoading: loadingStudents } = useQuery({
     queryKey: ['students'],
-    queryFn: () => base44.entities.Student.list(),
+    queryFn: () => base44.entities.Student.list()
   });
 
   const { data: lessonPlans = [] } = useQuery({
     queryKey: ['lessonPlans'],
-    queryFn: () => base44.entities.LessonPlan.list(),
+    queryFn: () => base44.entities.LessonPlan.list()
   });
 
   const { data: tutorSessions = [] } = useQuery({
     queryKey: ['tutorSessions'],
-    queryFn: () => base44.entities.TutorSession.list(),
+    queryFn: () => base44.entities.TutorSession.list()
   });
 
   const { data: resources = [] } = useQuery({
     queryKey: ['resources'],
-    queryFn: () => base44.entities.EducationalResource.list(),
+    queryFn: () => base44.entities.EducationalResource.list()
   });
 
   const { data: aiInsights = [] } = useQuery({
     queryKey: ['aiInsights'],
-    queryFn: () => base44.entities.AIInsight.list('-created_date'),
+    queryFn: () => base44.entities.AIInsight.list('-created_date')
   });
 
   const createInsightMutation = useMutation({
     mutationFn: (data) => base44.entities.AIInsight.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['aiInsights'] });
-    },
+    }
   });
 
   // Filtrar estudiantes
   const filteredStudents = useMemo(() => {
-    return students.filter(student => {
+    return students.filter((student) => {
       const nivelMatch = filterNivel === "Todos" || student.nivel === filterNivel;
       const materiaMatch = filterMateria === "Todas" || student.materia === filterMateria;
       return nivelMatch && materiaMatch;
@@ -78,21 +78,21 @@ export default function Analytics() {
 
   // Estadísticas generales
   const stats = useMemo(() => {
-    const activeStudents = filteredStudents.filter(s => s.estado === "Activo").length;
-    const avgProgress = filteredStudents.length > 0
-      ? filteredStudents.reduce((sum, s) => sum + (s.progreso || 0), 0) / filteredStudents.length
-      : 0;
-    const avgAttendance = filteredStudents.length > 0
-      ? filteredStudents.reduce((sum, s) => sum + (s.asistencia || 0), 0) / filteredStudents.length
-      : 0;
-    const struggling = filteredStudents.filter(s => (s.progreso || 0) < 50).length;
+    const activeStudents = filteredStudents.filter((s) => s.estado === "Activo").length;
+    const avgProgress = filteredStudents.length > 0 ?
+    filteredStudents.reduce((sum, s) => sum + (s.progreso || 0), 0) / filteredStudents.length :
+    0;
+    const avgAttendance = filteredStudents.length > 0 ?
+    filteredStudents.reduce((sum, s) => sum + (s.asistencia || 0), 0) / filteredStudents.length :
+    0;
+    const struggling = filteredStudents.filter((s) => (s.progreso || 0) < 50).length;
 
     return { activeStudents, avgProgress, avgAttendance, struggling };
   }, [filteredStudents]);
 
   // Datos para gráfico de progreso individual
   const progressData = useMemo(() => {
-    return filteredStudents.slice(0, 10).map(student => ({
+    return filteredStudents.slice(0, 10).map((student) => ({
       nombre: student.nombre_completo.split(' ')[0],
       progreso: student.progreso || 0,
       asistencia: student.asistencia || 0
@@ -103,7 +103,7 @@ export default function Analytics() {
   const subjectPerformance = useMemo(() => {
     const materiaMap = {};
 
-    filteredStudents.forEach(student => {
+    filteredStudents.forEach((student) => {
       if (student.materia) {
         if (!materiaMap[student.materia]) {
           materiaMap[student.materia] = { total: 0, count: 0 };
@@ -121,9 +121,9 @@ export default function Analytics() {
 
   // Áreas problemáticas
   const problemAreas = useMemo(() => {
-    const areas = subjectPerformance
-      .filter(s => s.promedio < 60)
-      .slice(0, 5);
+    const areas = subjectPerformance.
+    filter((s) => s.promedio < 60).
+    slice(0, 5);
     return areas;
   }, [subjectPerformance]);
 
@@ -136,7 +136,7 @@ export default function Analytics() {
       "Retroalimentación": 0
     };
 
-    tutorSessions.forEach(session => {
+    tutorSessions.forEach((session) => {
       if (tipos.hasOwnProperty(session.tipo_consulta)) {
         tipos[session.tipo_consulta]++;
       }
@@ -147,31 +147,31 @@ export default function Analytics() {
 
   // Efectividad de recursos
   const resourceEffectiveness = useMemo(() => {
-    const compartidos = resources.filter(r => r.compartido).length;
+    const compartidos = resources.filter((r) => r.compartido).length;
     const total = resources.length;
-    const porcentaje = total > 0 ? Math.round((compartidos / total) * 100) : 0;
+    const porcentaje = total > 0 ? Math.round(compartidos / total * 100) : 0;
 
     return { compartidos, total, porcentaje };
   }, [resources]);
 
   // Materias únicas
   const materias = useMemo(() => {
-    const uniqueMaterias = [...new Set(students.map(s => s.materia).filter(Boolean))];
+    const uniqueMaterias = [...new Set(students.map((s) => s.materia).filter(Boolean))];
     return uniqueMaterias;
   }, [students]);
 
   // Top performing students
   const topStudents = useMemo(() => {
-    return [...filteredStudents]
-      .sort((a, b) => (b.progreso || 0) - (a.progreso || 0))
-      .slice(0, 5);
+    return [...filteredStudents].
+    sort((a, b) => (b.progreso || 0) - (a.progreso || 0)).
+    slice(0, 5);
   }, [filteredStudents]);
 
   // Students needing attention
   const needAttention = useMemo(() => {
-    return [...filteredStudents]
-      .filter(s => (s.progreso || 0) < 50 || (s.asistencia || 0) < 70)
-      .slice(0, 5);
+    return [...filteredStudents].
+    filter((s) => (s.progreso || 0) < 50 || (s.asistencia || 0) < 70).
+    slice(0, 5);
   }, [filteredStudents]);
 
   const generateAIInsights = async () => {
@@ -232,7 +232,7 @@ Sé específico, práctico y empático en tus recomendaciones.`;
           prediccion: prediccion,
           intervenciones_sugeridas: intervenciones,
           confianza_analisis: confianza,
-          created_date: new Date().toISOString(),
+          created_date: new Date().toISOString()
         });
 
         await createInsightMutation.mutateAsync({
@@ -242,7 +242,7 @@ Sé específico, práctico y empático en tus recomendaciones.`;
           patron_identificado: patron_identificado,
           intervenciones_sugeridas: intervenciones,
           confianza_analisis: confianza,
-          created_date: new Date().toISOString(),
+          created_date: new Date().toISOString()
         });
 
         if (nivel_riesgo === "Alto" || nivel_riesgo === "Crítico") {
@@ -253,7 +253,7 @@ Sé específico, práctico y empático en tus recomendaciones.`;
             nivel_riesgo: nivel_riesgo,
             intervenciones_sugeridas: intervenciones,
             confianza_analisis: confianza,
-            created_date: new Date().toISOString(),
+            created_date: new Date().toISOString()
           });
         }
       }
@@ -273,8 +273,8 @@ Sé específico, práctico y empático en tus recomendaciones.`;
         <div className="text-center py-12">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
         </div>
-      </div>
-    );
+      </div>);
+
   }
 
   return (
@@ -292,19 +292,19 @@ Sé específico, práctico y empático en tus recomendaciones.`;
         <Button
           onClick={generateAIInsights}
           disabled={isGeneratingInsights || needAttention.length === 0}
-          className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white"
-        >
-          {isGeneratingInsights ? (
-            <>
+          className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white">
+
+          {isGeneratingInsights ?
+          <>
               <Loader2 className="w-4 h-4 mr-2 animate-spin" />
               Analizando con IA...
-            </>
-          ) : (
-            <>
+            </> :
+
+          <>
               <Brain className="w-4 h-4 mr-2" />
               Generar Insights IA
             </>
-          )}
+          }
         </Button>
       </div>
 
@@ -317,11 +317,11 @@ Sé específico, práctico y empático en tus recomendaciones.`;
           <TabsTrigger value="ia" className="dark:data-[state=active]:bg-slate-700">
             <Brain className="w-4 h-4 mr-2" />
             Insights IA
-            {aiInsights.length > 0 && (
-              <Badge className="ml-2 bg-purple-600 text-white dark:bg-purple-800">
+            {aiInsights.length > 0 &&
+            <Badge className="ml-2 bg-purple-600 text-white dark:bg-purple-800">
                 {aiInsights.length}
               </Badge>
-            )}
+            }
           </TabsTrigger>
         </TabsList>
 
@@ -347,9 +347,9 @@ Sé específico, práctico y empático en tus recomendaciones.`;
                   </SelectTrigger>
                   <SelectContent className="dark:bg-slate-800 dark:border-slate-700">
                     <SelectItem value="Todas">Todas las materias</SelectItem>
-                    {materias.map(materia => (
-                      <SelectItem key={materia} value={materia}>{materia}</SelectItem>
-                    ))}
+                    {materias.map((materia) =>
+                    <SelectItem key={materia} value={materia}>{materia}</SelectItem>
+                    )}
                   </SelectContent>
                 </Select>
               </div>
@@ -377,11 +377,11 @@ Sé específico, práctico y empático en tus recomendaciones.`;
                 </div>
                 <div className="text-3xl font-bold text-slate-900 dark:text-slate-100">{Math.round(stats.avgProgress)}%</div>
                 <div className="flex items-center gap-1 mt-1">
-                  {stats.avgProgress >= 70 ? (
-                    <TrendingUp className="w-4 h-4 text-green-500" />
-                  ) : (
-                    <TrendingDown className="w-4 h-4 text-red-500" />
-                  )}
+                  {stats.avgProgress >= 70 ?
+                  <TrendingUp className="w-4 h-4 text-green-500" /> :
+
+                  <TrendingDown className="w-4 h-4 text-red-500" />
+                  }
                   <span className="text-xs text-slate-500 dark:text-slate-400">
                     {stats.avgProgress >= 70 ? 'Buen rendimiento' : 'Requiere atención'}
                   </span>
@@ -416,37 +416,37 @@ Sé específico, práctico y empático en tus recomendaciones.`;
           <div className="grid lg:grid-cols-2 gap-6 mb-6">
             <Card className="border-none shadow-lg dark:bg-slate-800">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 dark:text-slate-100">
+                <CardTitle className="text-slate-500 font-semibold tracking-tight leading-none flex items-center gap-2 dark:text-slate-100">
                   <TrendingUp className="w-5 h-5 text-purple-600" />
                   Progreso y Asistencia Individual
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                {progressData.length > 0 ? (
-                  <ProgressChart data={progressData} />
-                ) : (
-                  <div className="text-center py-12 text-slate-500 dark:text-slate-400">
+                {progressData.length > 0 ?
+                <ProgressChart data={progressData} /> :
+
+                <div className="text-center py-12 text-slate-500 dark:text-slate-400">
                     No hay datos suficientes para mostrar
                   </div>
-                )}
+                }
               </CardContent>
             </Card>
 
             <Card className="border-none shadow-lg dark:bg-slate-800">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 dark:text-slate-100">
+                <CardTitle className="text-slate-500 font-semibold tracking-tight leading-none flex items-center gap-2 dark:text-slate-100">
                   <BookOpen className="w-5 h-5 text-blue-600" />
                   Rendimiento por Materia
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                {subjectPerformance.length > 0 ? (
-                  <SubjectPerformanceChart data={subjectPerformance} />
-                ) : (
-                  <div className="text-center py-12 text-slate-500 dark:text-slate-400">
+                {subjectPerformance.length > 0 ?
+                <SubjectPerformanceChart data={subjectPerformance} /> :
+
+                <div className="text-center py-12 text-slate-500 dark:text-slate-400">
                     No hay datos suficientes para mostrar
                   </div>
-                )}
+                }
               </CardContent>
             </Card>
           </div>
@@ -455,19 +455,19 @@ Sé específico, práctico y empático en tus recomendaciones.`;
           <div className="grid lg:grid-cols-3 gap-6 mb-6">
             <Card className="border-none shadow-lg dark:bg-slate-800">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 dark:text-slate-100">
+                <CardTitle className="text-slate-500 font-semibold tracking-tight leading-none flex items-center gap-2 dark:text-slate-100">
                   <Brain className="w-5 h-5 text-purple-600" />
                   Uso del Tutor IA
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                {tutorSessions.length > 0 ? (
-                  <TutorUsageChart data={tutorUsage} />
-                ) : (
-                  <div className="text-center py-12 text-slate-500 dark:text-slate-400">
+                {tutorSessions.length > 0 ?
+                <TutorUsageChart data={tutorUsage} /> :
+
+                <div className="text-center py-12 text-slate-500 dark:text-slate-400">
                     No hay consultas registradas
                   </div>
-                )}
+                }
                 <div className="mt-4 text-center">
                   <p className="text-2xl font-bold text-slate-900 dark:text-slate-100">{tutorSessions.length}</p>
                   <p className="text-sm text-slate-600 dark:text-slate-400">consultas totales</p>
@@ -477,16 +477,16 @@ Sé específico, práctico y empático en tus recomendaciones.`;
 
             <Card className="border-none shadow-lg dark:bg-slate-800">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 dark:text-slate-100">
+                <CardTitle className="text-slate-500 font-semibold tracking-tight leading-none flex items-center gap-2 dark:text-slate-100">
                   <AlertCircle className="w-5 h-5 text-orange-600" />
                   Áreas Problemáticas
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                {problemAreas.length > 0 ? (
-                  <div className="space-y-3">
-                    {problemAreas.map((area, idx) => (
-                      <div key={idx} className="flex items-center justify-between p-3 bg-orange-50 dark:bg-orange-900/20 rounded-lg">
+                {problemAreas.length > 0 ?
+                <div className="space-y-3">
+                    {problemAreas.map((area, idx) =>
+                  <div key={idx} className="flex items-center justify-between p-3 bg-orange-50 dark:bg-orange-900/20 rounded-lg">
                         <div>
                           <p className="font-medium text-slate-900 dark:text-slate-100">{area.materia}</p>
                           <p className="text-xs text-slate-600 dark:text-slate-400">Requiere atención</p>
@@ -495,20 +495,20 @@ Sé específico, práctico y empático en tus recomendaciones.`;
                           {area.promedio}%
                         </Badge>
                       </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="text-center py-12 text-slate-500 dark:text-slate-400">
+                  )}
+                  </div> :
+
+                <div className="text-center py-12 text-slate-500 dark:text-slate-400">
                     <CheckCircle className="w-12 h-12 text-green-400 mx-auto mb-2" />
                     <p>No hay áreas problemáticas</p>
                   </div>
-                )}
+                }
               </CardContent>
             </Card>
 
             <Card className="border-none shadow-lg dark:bg-slate-800">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 dark:text-slate-100">
+                <CardTitle className="text-slate-500 font-semibold tracking-tight leading-none flex items-center gap-2 dark:text-slate-100">
                   <BookOpen className="w-5 h-5 text-green-600" />
                   Efectividad de Recursos
                 </CardTitle>
@@ -532,7 +532,7 @@ Sé específico, práctico y empático en tus recomendaciones.`;
                   <div className="flex items-center justify-between p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
                     <span className="text-sm text-slate-600 dark:text-slate-400">Clases generadas IA</span>
                     <span className="font-semibold text-blue-700 dark:text-blue-400">
-                      {lessonPlans.filter(l => l.generada_con_ia).length}
+                      {lessonPlans.filter((l) => l.generada_con_ia).length}
                     </span>
                   </div>
                 </div>
@@ -544,16 +544,16 @@ Sé específico, práctico y empático en tus recomendaciones.`;
           <div className="grid lg:grid-cols-2 gap-6">
             <Card className="border-none shadow-lg dark:bg-slate-800">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 dark:text-slate-100">
+                <CardTitle className="text-slate-500 font-semibold tracking-tight leading-none flex items-center gap-2 dark:text-slate-100">
                   <TrendingUp className="w-5 h-5 text-green-600" />
                   Mejores Desempeños
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                {topStudents.length > 0 ? (
-                  <div className="space-y-3">
-                    {topStudents.map((student, idx) => (
-                      <div key={student.id} className="flex items-center justify-between p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                {topStudents.length > 0 ?
+                <div className="space-y-3">
+                    {topStudents.map((student, idx) =>
+                  <div key={student.id} className="flex items-center justify-between p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
                         <div className="flex items-center gap-3">
                           <div className="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold text-sm">
                             {idx + 1}
@@ -567,28 +567,28 @@ Sé específico, práctico y empático en tus recomendaciones.`;
                           {student.progreso || 0}%
                         </Badge>
                       </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="text-center py-8 text-slate-500 dark:text-slate-400">
+                  )}
+                  </div> :
+
+                <div className="text-center py-8 text-slate-500 dark:text-slate-400">
                     No hay estudiantes registrados
                   </div>
-                )}
+                }
               </CardContent>
             </Card>
 
             <Card className="border-none shadow-lg dark:bg-slate-800">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 dark:text-slate-100">
+                <CardTitle className="text-slate-500 font-semibold tracking-tight leading-none flex items-center gap-2 dark:text-slate-100">
                   <AlertCircle className="w-5 h-5 text-red-600" />
                   Necesitan Atención
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                {needAttention.length > 0 ? (
-                  <div className="space-y-3">
-                    {needAttention.map((student) => (
-                      <div key={student.id} className="flex items-center justify-between p-3 bg-red-50 dark:bg-red-900/20 rounded-lg">
+                {needAttention.length > 0 ?
+                <div className="space-y-3">
+                    {needAttention.map((student) =>
+                  <div key={student.id} className="flex items-center justify-between p-3 bg-red-50 dark:bg-red-900/20 rounded-lg">
                         <div>
                           <p className="font-medium text-slate-900 dark:text-slate-100">{student.nombre_completo}</p>
                           <p className="text-xs text-slate-600 dark:text-slate-400">{student.materia || 'Sin materia'}</p>
@@ -597,19 +597,19 @@ Sé específico, práctico y empático en tus recomendaciones.`;
                           <Badge className="bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 mb-1">
                             {student.progreso || 0}%
                           </Badge>
-                          {(student.asistencia || 0) < 70 && (
-                            <p className="text-xs text-red-600 dark:text-red-400">Baja asistencia</p>
-                          )}
+                          {(student.asistencia || 0) < 70 &&
+                      <p className="text-xs text-red-600 dark:text-red-400">Baja asistencia</p>
+                      }
                         </div>
                       </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="text-center py-8 text-slate-500 dark:text-slate-400">
+                  )}
+                  </div> :
+
+                <div className="text-center py-8 text-slate-500 dark:text-slate-400">
                     <CheckCircle className="w-12 h-12 text-green-400 mx-auto mb-2" />
                     <p>Todos los estudiantes van bien</p>
                   </div>
-                )}
+                }
               </CardContent>
             </Card>
           </div>
@@ -618,10 +618,10 @@ Sé específico, práctico y empático en tus recomendaciones.`;
         <TabsContent value="ia">
           <AIInsightsPanel
             insights={aiInsights}
-            onViewStudent={(studentId) => navigate(createPageUrl("RutasAprendizaje", { estudiante_id: studentId }))}
-          />
+            onViewStudent={(studentId) => navigate(createPageUrl("RutasAprendizaje", { estudiante_id: studentId }))} />
+
         </TabsContent>
       </Tabs>
-    </div>
-  );
+    </div>);
+
 }
