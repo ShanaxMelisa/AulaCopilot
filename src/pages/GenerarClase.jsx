@@ -107,22 +107,22 @@ Haz el plan práctico, innovador y fácil de implementar. Incluye estrategias qu
         <Button
           variant="ghost"
           onClick={() => navigate(createPageUrl("Dashboard"))}
-          className="mb-4"
+          className="mb-4 dark:text-slate-300 dark:hover:bg-slate-800"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
           Volver al Panel
         </Button>
-        <h1 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-2">
+        <h1 className="text-3xl lg:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-2">
           Generar Clase con IA
         </h1>
-        <p className="text-slate-600 text-lg">
+        <p className="text-slate-600 dark:text-slate-400 text-lg">
           Crea planes de clase personalizados en segundos con inteligencia artificial
         </p>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Input Form */}
-        <Card className="border-none shadow-lg">
+        <Card className="border-none shadow-lg dark:bg-slate-800 dark:shadow-slate-900/50">
           <CardHeader className="bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-t-lg">
             <CardTitle className="flex items-center gap-2">
               <Sparkles className="w-5 h-5" />
@@ -131,38 +131,38 @@ Haz el plan práctico, innovador y fácil de implementar. Incluye estrategias qu
           </CardHeader>
           <CardContent className="p-6 space-y-4">
             <div>
-              <Label htmlFor="titulo">Título de la Clase *</Label>
+              <Label htmlFor="titulo" className="dark:text-slate-300">Título de la Clase *</Label>
               <Input
                 id="titulo"
                 placeholder="Ej: Introducción a la Inteligencia Artificial"
                 value={formData.titulo}
                 onChange={(e) => setFormData({ ...formData, titulo: e.target.value })}
-                className="mt-1"
+                className="mt-1 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
               />
             </div>
 
             <div>
-              <Label htmlFor="materia">Materia *</Label>
+              <Label htmlFor="materia" className="dark:text-slate-300">Materia *</Label>
               <Input
                 id="materia"
                 placeholder="Ej: Informática, Matemática, Lengua"
                 value={formData.materia}
                 onChange={(e) => setFormData({ ...formData, materia: e.target.value })}
-                className="mt-1"
+                className="mt-1 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <Label htmlFor="nivel">Nivel Educativo</Label>
+                <Label htmlFor="nivel" className="dark:text-slate-300">Nivel Educativo</Label>
                 <Select
                   value={formData.nivel}
                   onValueChange={(value) => setFormData({ ...formData, nivel: value })}
                 >
-                  <SelectTrigger className="mt-1">
+                  <SelectTrigger className="mt-1 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="dark:bg-slate-800 dark:border-slate-700">
                     <SelectItem value="Primaria">Primaria</SelectItem>
                     <SelectItem value="Secundaria">Secundaria</SelectItem>
                     <SelectItem value="Superior">Superior</SelectItem>
@@ -171,36 +171,36 @@ Haz el plan práctico, innovador y fácil de implementar. Incluye estrategias qu
               </div>
 
               <div>
-                <Label htmlFor="duracion">Duración</Label>
+                <Label htmlFor="duracion" className="dark:text-slate-300">Duración</Label>
                 <Input
                   id="duracion"
                   placeholder="40 minutos"
                   value={formData.duracion}
                   onChange={(e) => setFormData({ ...formData, duracion: e.target.value })}
-                  className="mt-1"
+                  className="mt-1 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
                 />
               </div>
             </div>
 
             <div>
-              <Label htmlFor="tema">Tema Específico (opcional)</Label>
+              <Label htmlFor="tema" className="dark:text-slate-300">Tema Específico (opcional)</Label>
               <Textarea
                 id="tema"
                 placeholder="Describe aspectos específicos que quieras incluir..."
                 value={formData.tema_especifico}
                 onChange={(e) => setFormData({ ...formData, tema_especifico: e.target.value })}
-                className="mt-1 h-20"
+                className="mt-1 h-20 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
               />
             </div>
 
             <div>
-              <Label htmlFor="objetivos">Objetivos Personalizados (opcional)</Label>
+              <Label htmlFor="objetivos" className="dark:text-slate-300">Objetivos Personalizados (opcional)</Label>
               <Textarea
                 id="objetivos"
                 placeholder="Objetivos de aprendizaje que quieras enfatizar..."
                 value={formData.objetivos_personalizados}
                 onChange={(e) => setFormData({ ...formData, objetivos_personalizados: e.target.value })}
-                className="mt-1 h-20"
+                className="mt-1 h-20 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
               />
             </div>
 
@@ -225,70 +225,70 @@ Haz el plan práctico, innovador y fácil de implementar. Incluye estrategias qu
         </Card>
 
         {/* Generated Plan */}
-        <Card className="border-none shadow-lg">
+        <Card className="border-none shadow-lg dark:bg-slate-800 dark:shadow-slate-900/50">
           <CardHeader className="bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-t-lg">
             <CardTitle>Plan de Clase Generado</CardTitle>
           </CardHeader>
           <CardContent className="p-6">
             {!generatedPlan ? (
               <div className="text-center py-12">
-                <Sparkles className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-                <p className="text-slate-500">
+                <Sparkles className="w-16 h-16 text-slate-300 dark:text-slate-600 mx-auto mb-4" />
+                <p className="text-slate-500 dark:text-slate-400">
                   Completa los datos y presiona "Generar Plan de Clase" para ver tu plan personalizado
                 </p>
               </div>
             ) : (
               <div className="space-y-6">
                 <div>
-                  <h3 className="font-semibold text-slate-900 mb-2 flex items-center gap-2">
+                  <h3 className="font-semibold text-slate-900 dark:text-slate-100 mb-2 flex items-center gap-2">
                     🎯 Objetivos de Aprendizaje
                   </h3>
-                  <div className="bg-slate-50 rounded-lg p-4">
-                    <p className="text-sm text-slate-700 whitespace-pre-wrap">
+                  <div className="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-4">
+                    <p className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap">
                       {generatedPlan.objetivos}
                     </p>
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-slate-900 mb-2 flex items-center gap-2">
+                  <h3 className="font-semibold text-slate-900 dark:text-slate-100 mb-2 flex items-center gap-2">
                     📚 Contenido
                   </h3>
-                  <div className="bg-slate-50 rounded-lg p-4">
-                    <p className="text-sm text-slate-700 whitespace-pre-wrap">
+                  <div className="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-4">
+                    <p className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap">
                       {generatedPlan.contenido}
                     </p>
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-slate-900 mb-2 flex items-center gap-2">
+                  <h3 className="font-semibold text-slate-900 dark:text-slate-100 mb-2 flex items-center gap-2">
                     🎨 Actividades Dinámicas
                   </h3>
-                  <div className="bg-slate-50 rounded-lg p-4">
-                    <p className="text-sm text-slate-700 whitespace-pre-wrap">
+                  <div className="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-4">
+                    <p className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap">
                       {generatedPlan.actividades}
                     </p>
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-slate-900 mb-2 flex items-center gap-2">
+                  <h3 className="font-semibold text-slate-900 dark:text-slate-100 mb-2 flex items-center gap-2">
                     🛠️ Recursos Necesarios
                   </h3>
-                  <div className="bg-slate-50 rounded-lg p-4">
-                    <p className="text-sm text-slate-700 whitespace-pre-wrap">
+                  <div className="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-4">
+                    <p className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap">
                       {generatedPlan.recursos_necesarios}
                     </p>
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-slate-900 mb-2 flex items-center gap-2">
+                  <h3 className="font-semibold text-slate-900 dark:text-slate-100 mb-2 flex items-center gap-2">
                     ✅ Evaluación
                   </h3>
-                  <div className="bg-slate-50 rounded-lg p-4">
-                    <p className="text-sm text-slate-700 whitespace-pre-wrap">
+                  <div className="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-4">
+                    <p className="text-sm text-slate-700 dark:text-slate-300 whitespace-pre-wrap">
                       {generatedPlan.evaluacion}
                     </p>
                   </div>
