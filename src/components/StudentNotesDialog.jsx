@@ -55,7 +55,7 @@ export default function StudentNotesDialog({ student, isOpen, onClose }) {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Ejemplo: Muestra gran interés en actividades prácticas. Se distrae con facilidad en clases teóricas. Trabaja mejor en grupos pequeños. Ha mejorado notablemente en matemáticas este mes..."
-              className="min-h-[300px] dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
+              className="min-h-[300px] text-slate-900 dark:bg-slate-700 dark:border-slate-600 dark:text-slate-200"
             />
           </div>
           <div className="flex justify-end gap-3">
