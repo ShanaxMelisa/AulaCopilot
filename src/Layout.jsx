@@ -17,6 +17,7 @@ import {
   Sun,
   UsersRound
 } from "lucide-react";
+import NotificationBell from "../components/NotificationBell";
 import {
   Sidebar,
   SidebarContent,
@@ -218,12 +219,15 @@ export default function Layout({ children, currentPageName }) {
         </Sidebar>
 
         <main className="flex-1 flex flex-col">
-          <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-4 lg:hidden transition-colors duration-300">
-            <div className="flex items-center gap-4">
-              <SidebarTrigger className="hover:bg-slate-100 dark:hover:bg-slate-800 p-2 rounded-lg transition-colors">
-                <Menu className="w-5 h-5 dark:text-slate-300" />
-              </SidebarTrigger>
-              <h1 className="text-lg font-semibold text-slate-900 dark:text-slate-100">AulaCopilot</h1>
+          <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-4 transition-colors duration-300">
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <SidebarTrigger className="hover:bg-slate-100 dark:hover:bg-slate-800 p-2 rounded-lg transition-colors lg:hidden">
+                  <Menu className="w-5 h-5 dark:text-slate-300" />
+                </SidebarTrigger>
+                <h1 className="text-lg font-semibold text-slate-900 dark:text-slate-100 lg:hidden">AulaCopilot</h1>
+              </div>
+              <NotificationBell user={user} />
             </div>
           </header>
 
